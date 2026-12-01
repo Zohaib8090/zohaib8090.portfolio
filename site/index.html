@@ -17,9 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
-:root{--bg:#070817;--panel:rgba(18,20,46,.84);--line:rgba(190,198,255,.16);--ink:#f2f3ff;--soft:#b6bbe2;color-scheme:dark}
+:root{--bg:#070817;--panel:rgba(18,20,46,.93);--line:rgba(190,198,255,.16);--ink:#f2f3ff;--soft:#b6bbe2;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-snap-type:y proximity}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
 h1,h2{font-family:Unbounded,"Instrument Sans",system-ui,sans-serif;line-height:1.08;text-wrap:balance}
 a{color:inherit}
@@ -31,7 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 button,.btn{font:600 .95rem "Instrument Sans",system-ui,sans-serif;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 #bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--c,#4fe3d8);z-index:6}
 main{position:relative;z-index:2;pointer-events:none}
-section,header,footer{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;position:relative}
+section,header,footer{min-height:100vh;min-height:100svh;display:flex;position:relative}
 .sheet,.intro,footer>div,.head,.body,.links{pointer-events:auto}
 header{align-items:flex-end;padding:0 6vw 9vh}
 .intro{max-width:min(700px,46vw);display:grid;gap:16px;text-shadow:0 2px 20px var(--bg),0 0 6px var(--bg)}
@@ -42,7 +41,7 @@ h1{font-size:clamp(2rem,4.6vw,4.4rem);font-weight:800}
 .btn,.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .project{align-items:center;padding:70px 4vw}
-.sheet{width:min(430px,40vw);max-height:calc(100svh - 100px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sheet{width:min(430px,40vw);max-height:calc(100svh - 100px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:20px}
 .head{padding:22px 24px 6px}
 .kind{color:var(--c);font-weight:600;font-size:.9rem;margin-bottom:6px}
 h2{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800}
@@ -277,7 +276,7 @@ body.flat #world{display:none}
     b.onclick = function () {
       var open = b.closest(".sheet").classList.toggle("open");
       b.setAttribute("aria-expanded", open); b.textContent = open ? "Close case study" : "Read case study";
-      dispatchEvent(new Event("scroll"));
+      dispatchEvent(new Event("resize"));
     };
   });
 })();
@@ -287,9 +286,11 @@ body.flat #world{display:none}
 (function () {
   "use strict";
   var T = window.THREE, data = [{"n": "Zohara OS", "c": "#4fe3d8", "s": "monitor", "i": "img/zohara.webp", "f": null, "t": "A Linux that feels like home to Windows users"}, {"n": "Zohara Settings", "c": "#4fe3d8", "s": "monitor", "i": "img/settings.webp", "f": null, "t": "One Settings app that changes the real system"}, {"n": "Zohara Store", "c": "#4fe3d8", "s": "monitor", "i": "img/store.webp", "f": null, "t": "Install software by pressing a button"}, {"n": "Zohara Desktop", "c": "#4fe3d8", "s": "monitor", "i": "img/zdesktop.webp", "f": null, "t": "A desktop written from the ground up"}, {"n": "Zohara Agent", "c": "#ffc15c", "s": "phone", "i": "img/agent.webp", "f": null, "t": "An AI assistant that asks before it acts"}, {"n": "Zohara Terminal", "c": "#ffc15c", "s": "monitor", "i": null, "f": ["You type", "Safety check", "Shell runs"], "t": "One terminal for beginners and experts"}, {"n": "Zohara Link", "c": "#ffc15c", "s": "phone", "i": null, "f": ["Phone", "Local network, TLS", "Computer"], "t": "Your phone and your Linux computer, connected"}, {"n": "Zohara Apps", "c": "#ffc15c", "s": "server", "i": null, "f": ["Old tools", "Rust rewrite", "Packages"], "t": "Smaller tools that ship with the system"}, {"n": "Zohara Packages", "c": "#4fe3d8", "s": "server", "i": null, "f": ["Source", "CI build", "Your computer"], "t": "How updates reach installed computers"}, {"n": "Update Approvals", "c": "#4fe3d8", "s": "server", "i": null, "f": ["Approve a date", "Sign it", "Store verifies"], "t": "Updates that were checked first"}, {"n": "Release Dashboard", "c": "#b09bff", "s": "server", "i": null, "f": ["Build passes", "One click", "Published"], "t": "Publish a build with one click"}, {"n": "Zohara Website", "c": "#b09bff", "s": "monitor", "i": "img/zohara.webp", "f": null, "t": "The public face of Zohara OS"}, {"n": "A Rust Kernel", "c": "#4fe3d8", "s": "chip", "i": null, "f": ["Boot", "Kernel", "Shell"], "t": "Writing a kernel to learn how one works"}, {"n": "KodrixIDE", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Clone", "Edit", "Run"], "t": "A full IDE that runs on an Android phone"}, {"n": "Kodrix AI Agent", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Describe", "Generate code", "Install APK"], "t": "Describe an app and build it on your phone"}, {"n": "Kodrix Website", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Discover", "Read docs", "Get app"], "t": "Landing page and docs for KodrixIDE"}, {"n": "Kodrix Marketplace", "c": "#ff7a6b", "s": "server", "i": null, "f": ["Registry", "Release asset", "IDE"], "t": "Extensions and runtimes for KodrixIDE"}, {"n": "Lock Clock", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Lock phone", "Clock fades in", "Glance"], "t": "Always-on-display style for phones without one"}, {"n": "TaskNest", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Write task", "Set alarm", "Get reminded"], "t": "Tasks, reminders and notes that stay on your phone"}, {"n": "Network Firewall", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["App connects", "Local rule", "Allow or block"], "t": "Choose which apps may use the internet"}, {"n": "Namaz Times", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Location", "Calculate", "Alarm"], "t": "Prayer times, alarms and Qibla"}, {"n": "StreamVibely", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["One codebase", "Compose", "Three targets"], "t": "One music app for phone, desktop and web"}, {"n": "Cone Player", "c": "#ffc15c", "s": "monitor", "i": "img/cone.webp", "f": null, "t": "A designer's VLC redesign, made real"}, {"n": "GitHub-MCP", "c": "#8be36a", "s": "server", "i": null, "f": ["Assistant", "OAuth connector", "GitHub"], "t": "Let an AI assistant work on GitHub safely"}, {"n": "Spotify MCP", "c": "#8be36a", "s": "server", "i": null, "f": ["You ask", "MCP server", "Spotify"], "t": "Control Spotify by asking"}, {"n": "retro-EMU", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Drop file", "Emulate", "Play"], "t": "Play NES games in a browser tab"}, {"n": "Unit Converter", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Pick unit", "Type value", "Result"], "t": "15 kinds of units in one page"}, {"n": "Keep Alive", "c": "#b09bff", "s": "server", "i": null, "f": ["Timer", "Ping", "Stays awake"], "t": "Stop free servers from falling asleep"}, {"n": "Releases Tracker", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Repository", "GitHub API", "Charts"], "t": "See how often your releases are downloaded"}, {"n": "Android Emulator Kit", "c": "#ffc15c", "s": "phone", "i": null, "f": ["Run setup", "Create device", "Launch"], "t": "An Android emulator without Android Studio"}, {"n": "Spoton", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Search", "Pick", "Listen"], "t": "A music and video streaming experiment"}, {"n": "StreamVerse", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Browse", "Choose", "Watch"], "t": "A movie streaming web app experiment"}, {"n": "Screen Blur", "c": "#ffc15c", "s": "phone", "i": null, "f": ["Idea", "Build", "Release"], "t": "Just started"}], host = document.getElementById("world"), renderer;
-  try { renderer = new T.WebGLRenderer({ antialias: true }); } catch (e) { document.body.classList.add("flat"); return; }
+  var phone = matchMedia("(max-width:860px)").matches;
+  try { renderer = new T.WebGLRenderer({ antialias: !phone, powerPreference: "high-performance" }); } catch (e) { document.body.classList.add("flat"); return; }
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  var ratio = Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75);
+  renderer.setPixelRatio(ratio);
   host.appendChild(renderer.domElement);
   var scene = new T.Scene(); scene.background = new T.Color(0x070817); scene.fog = new T.Fog(0x070817, 16, 62);
   var cam = new T.PerspectiveCamera(42, 1, 0.1, 200);
@@ -335,7 +336,13 @@ body.flat #world{display:none}
       g.textAlign = "left";
       if (i < 2) { g.fillStyle = d.c; if (tall) g.fillRect(W / 2 - 3, by + bh + 12, 6, 36); else g.fillRect(bx + bw + 14, by + bh / 2 - 3, 36, 6); }
     });
-    var t = new T.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+    return texture(c);
+  }
+
+  // phones get smaller pictures: less to upload, same look at that size
+  function texture(c) {
+    if (phone) { var m = document.createElement("canvas"); m.width = c.width * 0.6; m.height = c.height * 0.6; m.getContext("2d").drawImage(c, 0, 0, m.width, m.height); c = m; }
+    var t = new T.CanvasTexture(c); t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy()); return t;
   }
 
   function mat(c, glow) { return new T.MeshStandardMaterial({ color: c, roughness: 0.38, metalness: 0.55, emissive: glow ? c : 0x000000, emissiveIntensity: glow || 0 }); }
@@ -388,7 +395,7 @@ body.flat #world{display:none}
   var loader = new T.TextureLoader();
   function dress(s) {
     if (s.ready) return; s.ready = true;
-    function put(t) { s.scr.material.map = t; s.scr.material.color.set(0xffffff); s.scr.material.needsUpdate = true; }
+    function put(t) { s.scr.material.map = t; s.scr.material.color.set(0xffffff); s.scr.material.needsUpdate = true; if (renderer.initTexture) renderer.initTexture(t); }
     if (!s.d.i) { put(poster(s.d, s.tall)); return; }
     loader.load(s.d.i, function (t) {
       // fit the whole screenshot on the screen without stretching it
@@ -397,25 +404,48 @@ body.flat #world{display:none}
       var g = c.getContext("2d"); g.fillStyle = "#0b0c10"; g.fillRect(0, 0, c.width, c.height);
       var dw = ia > sa ? c.width : c.height * ia, dh = ia > sa ? c.width / ia : c.height;
       g.drawImage(t.image, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
-      put(new T.CanvasTexture(c));
+      put(texture(c));
     }, undefined, function () { put(poster(s.d, s.tall)); });
+  }
+
+  var lastScroll = 0;
+  function prepare() {
+    if (performance.now() - lastScroll > 250) {
+      var next = stations.filter(function (s) { return !s.ready; })[0];
+      if (!next) return;
+      dress(next);
+    }
+    setTimeout(prepare, 90);
   }
 
   var sections = [].slice.call(document.querySelectorAll("main > section"));
   var header = document.getElementById("top"), bar = document.getElementById("bar");
   var target = -0.0, cur = 0, drag = 0, spin = 0, mx = 0, my = 0, W = 1, Hh = 1;
   // where we are, as a number: -1 is the opening screen, 0 the first project, and so on
+  var tops = [], boxes = [], span = 1, shown = -1;
+  function measure() {
+    tops = [header].concat(sections).map(function (x) { return x.offsetTop; });
+    span = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    boxes = sections.map(function (x) { var q = x.firstElementChild; return { w: q.offsetWidth, h: q.offsetHeight }; });
+  }
   function read() {
-    var anchors = [header].concat(sections), y = scrollY, k = 0;
-    while (k < anchors.length - 1 && anchors[k + 1].offsetTop <= y) k++;
-    var next = anchors[k + 1], f = next ? (y - anchors[k].offsetTop) / (next.offsetTop - anchors[k].offsetTop) : 0;
+    var y = scrollY, k = 0;
+    while (k < tops.length - 1 && tops[k + 1] <= y) k++;
+    var f = k + 1 < tops.length ? (y - tops[k]) / (tops[k + 1] - tops[k]) : 0;
     target = Math.max(0, Math.min(data.length - 1, k - 1 + Math.max(0, Math.min(1, f))));
-    atTop = y < header.offsetHeight * 0.5;
-    var d = data[Math.round(target)]; bar.style.background = d.c; bar.style.transform = "scaleX(" + y / Math.max(1, document.documentElement.scrollHeight - innerHeight) + ")";
+    atTop = y < tops[1] * 0.5;
+    var near = Math.round(target);
+    if (near !== shown) { shown = near; bar.style.background = data[near].c; }
+    bar.style.transform = "scaleX(" + y / span + ")";
   }
   var atTop = true, intro = 1;
-  function size() { W = host.clientWidth; Hh = host.clientHeight; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; read(); }
-  addEventListener("scroll", read, { passive: true });
+  // a phone's address bar sliding away fires "resize": rebuild the canvas only if its size really changed
+  function size() {
+    var w = host.clientWidth, h = host.clientHeight;
+    if (w !== W || h !== Hh) { W = w; Hh = h; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; }
+    measure(); read();
+  }
+  addEventListener("scroll", function () { lastScroll = performance.now(); read(); }, { passive: true });
   addEventListener("resize", size);
   addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } });
   // drag the empty part of the screen to turn the device
@@ -425,19 +455,22 @@ body.flat #world{display:none}
   function up() { px = null; }
   addEventListener("pointerup", up); addEventListener("pointercancel", up);
 
-  var clock = new T.Clock(), look = new T.Vector3();
+  var clock = new T.Clock(), look = new T.Vector3(), slow = 0.016, frames = 0;
   function frame() {
     requestAnimationFrame(frame);
-    var t = still ? 0 : clock.getElapsedTime();
-    cur += (target - cur) * (still ? 1 : 0.085);
-    intro += ((atTop ? 1 : 0) - intro) * (still ? 1 : 0.06);
+    var dt = Math.min(0.05, clock.getDelta()), t = still ? 0 : clock.elapsedTime;
+    cur += (target - cur) * (still ? 1 : 1 - Math.exp(-dt * 11));
+    intro += ((atTop ? 1 : 0) - intro) * (still ? 1 : 1 - Math.exp(-dt * 5));
+    // a slow device gets a slightly softer picture instead of stutter
+    slow = slow * 0.95 + dt * 0.05;
+    if (++frames > 90 && slow > 0.028 && ratio > 1) { ratio = Math.max(1, ratio - 0.25); renderer.setPixelRatio(ratio); renderer.setSize(W, Hh, false); frames = 0; }
     if (px === null) drag *= 0.94;
     var a = Math.floor(cur), b = Math.min(data.length - 1, a + 1), f = cur - a, ease = f * f * (3 - 2 * f);
     var at = spot(a).lerp(spot(b), ease), near = stations[Math.round(cur)];
     var narrow = W <= 860;
     // the part of the screen left free of text: right of the panel on desktop, above the sheet on a phone
-    var sheet = sections[Math.round(cur)].querySelector(".sheet");
-    var covered = narrow ? Math.min(0.8, sheet.offsetHeight / Hh) : 0, panel = narrow ? 0 : Math.min(0.46, (sheet.offsetWidth + W * 0.04) / W);
+    var sheet = boxes[Math.round(cur)];
+    var covered = narrow ? Math.min(0.8, sheet.h / Hh) : 0, panel = narrow ? 0 : Math.min(0.46, (sheet.w + W * 0.04) / W);
     var top = narrow ? 62 / Hh : 0.06;
     var freeW = narrow ? 0.9 : 1 - panel - 0.06, freeH = narrow ? Math.max(0.24, 1 - covered - top - 0.02) : 0.82;
     var cx = narrow ? 0.5 : panel + (1 - panel) / 2, cy = narrow ? top + freeH / 2 : 0.5;
@@ -447,15 +480,16 @@ body.flat #world{display:none}
     }
     var tan = Math.tan(cam.fov * Math.PI / 360);
     var dist = Math.max(near.h / (2 * tan * freeH), near.w / (2 * tan * cam.aspect * freeW));
-    dist += Math.sin(f * Math.PI) * 5;   // pull back while flying between two projects
-    cam.position.set(at.x + mx * 1.6 + Math.sin(f * Math.PI) * 2.5, at.y + 0.7 - my * 1.2, at.z + dist);
+    dist += Math.sin(f * Math.PI) * 3;   // pull back while flying between two projects
+    cam.position.set(at.x + mx * 1.6 + Math.sin(f * Math.PI) * 1.2, at.y + 0.7 - my * 1.2, at.z + dist);
     look.set(at.x, at.y - 0.15, at.z); cam.lookAt(look);
     cam.setViewOffset(W, Hh, (0.5 - cx) * W, (0.5 - cy) * Hh, W, Hh);
     glowLight.position.set(at.x + 3, at.y + 1, at.z + 3); glowLight.color.set(near.d.c);
     stations.forEach(function (s, i) {
       var away = Math.abs(i - cur);
-      s.g.visible = i - cur > -0.7 && i - cur < 3.2;
-      if (away < 2.5) dress(s);
+      s.g.visible = i - cur > -0.46 && i - cur < 2.6;
+      s.g.scale.setScalar(Math.max(0.001, Math.min(1, (i - cur + 0.46) / 0.4)));
+      if (away < 0.6) dress(s);
       if (!s.g.visible) return;
       var focus = Math.max(0, 1 - away);
       s.dev.rotation.y = Math.sin(t * 0.5 + i) * 0.22 - (narrow ? 0.12 : 0.28) + drag * focus + (1 - focus) * 0.5;
@@ -470,7 +504,7 @@ body.flat #world{display:none}
   (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 40px Unbounded'), document.fonts.load('600 30px "Instrument Sans"')]) : Promise.resolve())
     .then(go, go);
   var started = false;
-  function go() { if (started) return; started = true; size(); cur = target; frame(); }
+  function go() { if (started) return; started = true; size(); cur = target; renderer.compile(scene, cam); dress(stations[0]); frame(); prepare(); }
   setTimeout(go, 1500);
 })();
 </script>
