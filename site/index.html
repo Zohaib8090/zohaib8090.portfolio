@@ -78,6 +78,16 @@ footer span{color:var(--soft)}
   .intro{max-width:700px}
   h1{font-size:clamp(1.9rem,9vw,3rem)}
 }
+/* with 3D running, the card stays where it is instead of riding up the screen */
+body.deck .project{min-height:78vh;min-height:78svh;padding:0}
+body.deck .sheet{position:fixed;z-index:3;left:4vw;top:50%;transform:translateY(calc(-50% + 14px));opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
+body.deck .project.on .sheet{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .2s,transform .2s}
+.body{overscroll-behavior:contain;min-height:0}
+@media (max-width:860px){
+  body.deck .sheet{left:0;top:auto;bottom:0;transform:translateY(14px)}
+  body.deck .project.on .sheet{transform:none}
+}
+@media (prefers-reduced-motion:reduce){body.deck .sheet{transition:none!important}}
 body.flat #world{display:none}
 </style>
 </head>
@@ -292,12 +302,13 @@ body.flat #world{display:none}
   var ratio = Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75);
   renderer.setPixelRatio(ratio);
   host.appendChild(renderer.domElement);
+  document.body.classList.add("deck");
   var scene = new T.Scene(); scene.background = new T.Color(0x070817); scene.fog = new T.Fog(0x070817, 16, 62);
   var cam = new T.PerspectiveCamera(42, 1, 0.1, 200);
   scene.add(new T.HemisphereLight(0xc9d0ff, 0x1a1030, 0.75));
   var key = new T.DirectionalLight(0xffffff, 0.65); key.position.set(4, 8, 7); scene.add(key);
   var glowLight = new T.PointLight(0x4fe3d8, 1.4, 18); scene.add(glowLight);
-  var GAP = 17;
+  var GAP = 12;
   function spot(i) { return new T.Vector3(Math.sin(i * 0.9) * 4.5, Math.sin(i * 0.55) * 0.8, -i * GAP); }
 
   // floor, stars, and a ribbon of light joining the projects
@@ -422,10 +433,21 @@ body.flat #world{display:none}
   var header = document.getElementById("top"), bar = document.getElementById("bar");
   var target = -0.0, cur = 0, drag = 0, spin = 0, mx = 0, my = 0, W = 1, Hh = 1;
   // where we are, as a number: -1 is the opening screen, 0 the first project, and so on
-  var tops = [], boxes = [], span = 1, shown = -1;
+  var tops = [], boxes = [], span = 1, shown = -1, on = null, end = document.getElementById("end"), endTop = 0;
+  function show(section) {
+    if (section === on) return;
+    if (on) {
+      on.classList.remove("on");
+      var old = on.firstElementChild, btn = old.querySelector(".more");
+      if (old.classList.contains("open")) { old.classList.remove("open"); btn.setAttribute("aria-expanded", false); btn.textContent = "Read case study"; measure(); }
+    }
+    on = section;
+    if (on) { on.classList.add("on"); on.querySelector(".body").scrollTop = 0; }
+  }
   function measure() {
     tops = [header].concat(sections).map(function (x) { return x.offsetTop; });
     span = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    endTop = end.offsetTop;
     boxes = sections.map(function (x) { var q = x.firstElementChild; return { w: q.offsetWidth, h: q.offsetHeight }; });
   }
   function read() {
@@ -437,6 +459,8 @@ body.flat #world{display:none}
     var near = Math.round(target);
     if (near !== shown) { shown = near; bar.style.background = data[near].c; }
     bar.style.transform = "scaleX(" + y / span + ")";
+    var raw = k - 1 + f;
+    show(raw > -0.45 && y < endTop - innerHeight * 0.55 ? sections[near] : null);
   }
   var atTop = true, intro = 1;
   // a phone's address bar sliding away fires "resize": rebuild the canvas only if its size really changed
@@ -459,7 +483,8 @@ body.flat #world{display:none}
   function frame() {
     requestAnimationFrame(frame);
     var dt = Math.min(0.05, clock.getDelta()), t = still ? 0 : clock.elapsedTime;
-    cur += (target - cur) * (still ? 1 : 1 - Math.exp(-dt * 11));
+    var goal = performance.now() - lastScroll > 160 ? Math.round(target) : target;
+    cur += (goal - cur) * (still ? 1 : 1 - Math.exp(-dt * (goal === target ? 11 : 6)));
     intro += ((atTop ? 1 : 0) - intro) * (still ? 1 : 1 - Math.exp(-dt * 5));
     // a slow device gets a slightly softer picture instead of stutter
     slow = slow * 0.95 + dt * 0.05;
