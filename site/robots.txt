@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zohaib8090.duckdns.org/sitemap.xml

@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: zohaib-portfolio
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./site

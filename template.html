@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zohaib Baig: projects and case studies</title>
+<meta name="description" content="Case studies by Zohaib Baig (Zohaib8090): Zohara OS, a Rust kernel, Android apps, desktop apps, web apps and AI connectors.">
+<link rel="canonical" href="https://zohaib8090.duckdns.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zohaib Baig: projects and case studies">
+<meta property="og:description" content="Problems I found, and what I built for them.">
+<meta property="og:url" content="https://zohaib8090.duckdns.org/">
+<meta property="og:image" content="https://zohaib8090.duckdns.org/img/zohara.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070817'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%234fe3d8' stroke-width='3.5'/%3E%3C/svg%3E">
+<script type="application/ld+json">{{LD}}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#070817;--panel:rgba(18,20,46,.84);--line:rgba(190,198,255,.16);--ink:#f2f3ff;--soft:#b6bbe2;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:Unbounded,"Instrument Sans",system-ui,sans-serif;line-height:1.08;text-wrap:balance}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#world{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0}
+#world canvas{display:block;width:100%;height:100%}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(var(--bg),transparent)}
+.top a{font:800 .9rem Unbounded,system-ui,sans-serif;text-decoration:none}
+button,.btn{font:600 .95rem "Instrument Sans",system-ui,sans-serif;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--c,#4fe3d8);z-index:6}
+main{position:relative;z-index:2;pointer-events:none}
+section,header,footer{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;position:relative}
+.sheet,.intro,footer>div,.head,.body,.links{pointer-events:auto}
+header{align-items:flex-end;padding:0 6vw 9vh}
+.intro{max-width:min(700px,46vw);display:grid;gap:16px;text-shadow:0 2px 20px var(--bg),0 0 6px var(--bg)}
+h1{font-size:clamp(2rem,4.6vw,4.4rem);font-weight:800}
+.intro .btn{text-shadow:none}
+.intro p{color:var(--soft);font-size:1.1rem;max-width:40ch}
+.intro .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn,.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.project{align-items:center;padding:70px 4vw}
+.sheet{width:min(430px,40vw);max-height:calc(100svh - 100px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.head{padding:22px 24px 6px}
+.kind{color:var(--c);font-weight:600;font-size:.9rem;margin-bottom:6px}
+h2{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800}
+.tag{margin-top:10px;font-size:1.08rem;color:var(--soft)}
+.body{padding:4px 24px;overflow:auto}
+.body h3{font-size:.98rem;color:var(--c);margin:16px 0 4px}
+.body ul{padding-left:18px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:18px 0 8px;font-size:.92rem}
+dt{color:var(--soft)}
+.links{display:flex;gap:10px;flex-wrap:wrap;padding:14px 24px 20px}
+.more{display:none}
+footer{align-items:center;justify-content:center;padding:80px 20px;background:rgba(7,8,23,.92)}
+footer>div{max-width:560px;display:grid;gap:16px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer span{color:var(--soft)}
+#menu{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;padding:72px 6vw 40px}
+#menu[hidden]{display:none}
+#menu .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px}
+#menu h3{color:var(--c);margin-bottom:8px}
+#menu a{display:block;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+#close{position:fixed;top:10px;right:16px}
+@media (max-width:860px){
+  .project{align-items:flex-end;padding:0}
+  .sheet{width:100%;max-height:78svh;border-radius:22px 22px 0 0;border-width:3px 0 0;background:rgba(15,17,40,.93)}
+  .head{padding:16px 20px 0}
+  h2{font-size:1.55rem}
+  .tag{margin-top:6px;font-size:1rem}
+  .body{display:none;padding:0 20px}
+  .sheet.open .body{display:block}
+  .links{padding:12px 20px calc(16px + env(safe-area-inset-bottom));gap:8px}
+  .links>*{flex:1 1 auto;padding:10px 12px}
+  .more{display:inline-flex;flex-basis:100%;order:-1}
+  header{padding:0 20px 40px}
+  .intro{max-width:700px}
+  h1{font-size:clamp(1.9rem,9vw,3rem)}
+}
+body.flat #world{display:none}
+</style>
+</head>
+<body>
+<div id="world" aria-hidden="true"></div>
+<div id="bar"></div>
+<div class="top"><a href="#top">Zohaib Baig</a><button id="open" type="button">All projects</button></div>
+<div id="menu" hidden><button id="close" type="button">Close</button><div class="grid">{{MENU}}</div></div>
+<main>
+<header id="top"><div class="intro">
+  <h1>Problems I found, and what I built for them.</h1>
+  <p>{{COUNT}} projects, from an operating system to phone apps. Scroll to fly between them.</p>
+  <div class="row"><a class="btn" href="#p-zohara-os">Start with Zohara OS</a><a class="btn ghost" href="https://github.com/Zohaib8090">GitHub</a></div>
+</div></header>
+{{SHEETS}}
+<footer id="end"><div>
+  <h2>Forks I work from</h2>
+  <p>Started by other people; the original is named.</p>
+  <ul>{{FORKS}}</ul>
+  <p><a class="btn" href="https://github.com/Zohaib8090">See everything on GitHub</a></p>
+</div></footer>
+</main>
+<script>
+(function () {
+  var menu = document.getElementById("menu");
+  function show(v) { menu.hidden = !v; document.body.style.overflow = v ? "hidden" : ""; }
+  document.getElementById("open").onclick = function () { show(true); };
+  document.getElementById("close").onclick = function () { show(false); };
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") show(false); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") show(false); });
+  [].forEach.call(document.querySelectorAll(".more"), function (b) {
+    b.onclick = function () {
+      var open = b.closest(".sheet").classList.toggle("open");
+      b.setAttribute("aria-expanded", open); b.textContent = open ? "Close case study" : "Read case study";
+      dispatchEvent(new Event("scroll"));
+    };
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var T = window.THREE, data = {{SCENE}}, host = document.getElementById("world"), renderer;
+  try { renderer = new T.WebGLRenderer({ antialias: true }); } catch (e) { document.body.classList.add("flat"); return; }
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  host.appendChild(renderer.domElement);
+  var scene = new T.Scene(); scene.background = new T.Color(0x070817); scene.fog = new T.Fog(0x070817, 16, 62);
+  var cam = new T.PerspectiveCamera(42, 1, 0.1, 200);
+  scene.add(new T.HemisphereLight(0xc9d0ff, 0x1a1030, 0.75));
+  var key = new T.DirectionalLight(0xffffff, 0.65); key.position.set(4, 8, 7); scene.add(key);
+  var glowLight = new T.PointLight(0x4fe3d8, 1.4, 18); scene.add(glowLight);
+  var GAP = 17;
+  function spot(i) { return new T.Vector3(Math.sin(i * 0.9) * 4.5, Math.sin(i * 0.55) * 0.8, -i * GAP); }
+
+  // floor, stars, and a ribbon of light joining the projects
+  var grid = new T.GridHelper(700, 260, 0x30377a, 0x1b2050); grid.position.set(0, -3.6, -250); scene.add(grid);
+  var n = 1400, pos = new Float32Array(n * 3), seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var s = 0; s < n; s++) { pos[s * 3] = (rnd() - 0.5) * 90; pos[s * 3 + 1] = rnd() * 36 - 4; pos[s * 3 + 2] = 14 - rnd() * (data.length * GAP + 40); }
+  var sg = new T.BufferGeometry(); sg.setAttribute("position", new T.BufferAttribute(pos, 3));
+  scene.add(new T.Points(sg, new T.PointsMaterial({ color: 0xaab4ff, size: 0.09 })));
+  var path = data.map(function (_, i) { var p = spot(i); p.y = -3.3; return p; });
+  scene.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path), data.length * 24, 0.05, 6), new T.MeshBasicMaterial({ color: 0x6c7cff })));
+
+  // the pictures on the screens: a real screenshot, or the project's name and how it works
+  function wrap(g, text, x, y, max, lh) {
+    var line = "";
+    text.split(" ").forEach(function (w) { if (g.measureText(line + w).width > max && line) { g.fillText(line.trim(), x, y); y += lh; line = ""; } line += w + " "; });
+    g.fillText(line.trim(), x, y); return y;
+  }
+  function poster(d, tall) {
+    var W = tall ? 540 : 1024, H = tall ? 1100 : 640, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d"), grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#171a3d"); grad.addColorStop(1, "#0a0b1f"); g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    g.fillStyle = d.c; g.fillRect(0, 0, W, 14);
+    g.fillStyle = "#f2f3ff"; g.font = '800 ' + (tall ? 50 : 64) + 'px Unbounded, system-ui, sans-serif';
+    var y = wrap(g, d.n, 42, tall ? 130 : 120, W - 84, tall ? 62 : 76);
+    g.fillStyle = "#b6bbe2"; g.font = '400 ' + (tall ? 30 : 32) + 'px "Instrument Sans", system-ui, sans-serif';
+    y = wrap(g, d.t, 42, y + 60, W - 84, 42);
+    (d.f || []).forEach(function (step, i) {
+      var bw = tall ? W - 84 : 270, bh = tall ? 120 : 130;
+      var bx = tall ? 42 : 42 + i * 335, by = tall ? y + 90 + i * 180 : H - 220;
+      g.fillStyle = i === 1 ? d.c : "#23275a"; g.fillRect(bx, by, bw, bh);
+      g.fillStyle = i === 1 ? "#0a0b1f" : "#f2f3ff"; g.font = '600 30px "Instrument Sans", system-ui, sans-serif'; g.textAlign = "center";
+      var words = step.split(" "), two = g.measureText(step).width > bw - 30 && words.length > 1;
+      if (two) { var m = Math.ceil(words.length / 2); g.fillText(words.slice(0, m).join(" "), bx + bw / 2, by + bh / 2 - 8); g.fillText(words.slice(m).join(" "), bx + bw / 2, by + bh / 2 + 30); }
+      else g.fillText(step, bx + bw / 2, by + bh / 2 + 10);
+      g.textAlign = "left";
+      if (i < 2) { g.fillStyle = d.c; if (tall) g.fillRect(W / 2 - 3, by + bh + 12, 6, 36); else g.fillRect(bx + bw + 14, by + bh / 2 - 3, 36, 6); }
+    });
+    var t = new T.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+  }
+
+  function mat(c, glow) { return new T.MeshStandardMaterial({ color: c, roughness: 0.38, metalness: 0.55, emissive: glow ? c : 0x000000, emissiveIntensity: glow || 0 }); }
+  function box(w, h, d, m, x, y, z) { var b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x || 0, y || 0, z || 0); return b; }
+  function slabShape(w, h, r, depth, m) {   // rounded device body
+    var s = new T.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    var g = new T.ExtrudeGeometry(s, { depth: depth, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2 });
+    g.translate(0, 0, -depth / 2); return new T.Mesh(g, m);
+  }
+  function screen(w, h) { return new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: 0x14173a, toneMapped: false })); }
+
+  var dark = mat(0x262a52), stations = [];
+  data.forEach(function (d, i) {
+    var st = new T.Group(), dev = new T.Group(), accent = mat(d.c, 0.45), bits = [];
+    st.position.copy(spot(i)); st.add(dev);
+    var scr, W, H;
+    if (d.s === "phone") {
+      W = 2.15; H = 4.4; dev.add(slabShape(W + 0.2, H + 0.2, 0.34, 0.2, dark));
+      scr = screen(W, H); scr.position.z = 0.145; dev.add(scr, box(0.5, 0.12, 0.04, dark, 0, H / 2 - 0.14, 0.16), box(0.07, 0.8, 0.12, accent, W / 2 + 0.15, 0.8, 0));
+    } else if (d.s === "monitor") {
+      W = 5.2; H = 3.15; dev.add(slabShape(W + 0.24, H + 0.24, 0.16, 0.16, dark));
+      scr = screen(W, H); scr.position.z = 0.125; dev.add(scr, box(0.4, 0.9, 0.2, dark, 0, -H / 2 - 0.5, -0.1), box(1.9, 0.12, 1, accent, 0, -H / 2 - 0.98, 0));
+    } else if (d.s === "server") {
+      W = 4.4; H = 2.75; scr = screen(W, H); scr.position.set(0, 0.7, 0.9);
+      dev.add(slabShape(W + 0.16, H + 0.16, 0.14, 0.1, dark)); dev.children[0].position.set(0, 0.7, 0.8); dev.add(scr);
+      for (var u = 0; u < 3; u++) {
+        dev.add(box(3.6, 0.42, 1.8, dark, 0, -1.25 - u * 0.52, -0.2));
+        for (var l = 0; l < 5; l++) { var led = box(0.11, 0.11, 0.05, accent, -1.5 + l * 0.24, -1.25 - u * 0.52, 0.72); dev.add(led); bits.push(led); }
+      }
+    } else {
+      W = 3; H = 1.9; dev.add(box(4.4, 4.4, 0.24, dark), box(3.4, 3.4, 0.2, mat(0x11132c), 0, 0, 0.2));
+      scr = screen(W, H); scr.position.z = 0.32; dev.add(scr);
+      for (var p = 0; p < 11; p++) { var o = -1.9 + p * 0.38; dev.add(box(0.12, 0.45, 0.1, accent, o, 2.4, 0), box(0.12, 0.45, 0.1, accent, o, -2.4, 0), box(0.45, 0.12, 0.1, accent, 2.4, o, 0), box(0.45, 0.12, 0.1, accent, -2.4, o, 0)); }
+    }
+    var ring = new T.Mesh(new T.TorusGeometry(3.5, 0.035, 8, 90), accent); ring.rotation.x = Math.PI / 2; ring.position.y = -3.2; st.add(ring);
+    var orbit = new T.Group(); st.add(orbit);
+    var geos = [new T.IcosahedronGeometry(0.24, 0), new T.OctahedronGeometry(0.26), new T.BoxGeometry(0.32, 0.32, 0.32), new T.TorusGeometry(0.2, 0.07, 8, 20)];
+    for (var q = 0; q < 7; q++) {
+      var m = new T.Mesh(geos[(q + i) % 4], q % 2 ? accent : mat(d.c)), a = q / 7 * Math.PI * 2;
+      m.position.set(Math.cos(a) * (3.3 + (q % 3) * 0.4), Math.sin(a) * (2.5 + (q % 3) * 0.3), -1.3 - (q % 3) * 0.7); orbit.add(m);
+    }
+    scene.add(st);
+    stations.push({ g: st, dev: dev, orbit: orbit, scr: scr, d: d, bits: bits, tall: d.s === "phone", w: d.s === "phone" ? 2.7 : d.s === "chip" ? 5 : 5.6, h: d.s === "phone" ? 4.8 : d.s === "server" ? 5 : d.s === "chip" ? 5 : 4.4, ready: false });
+  });
+
+  // screens are made only for the projects near the camera, to keep phones fast
+  var loader = new T.TextureLoader();
+  function dress(s) {
+    if (s.ready) return; s.ready = true;
+    function put(t) { s.scr.material.map = t; s.scr.material.color.set(0xffffff); s.scr.material.needsUpdate = true; }
+    if (!s.d.i) { put(poster(s.d, s.tall)); return; }
+    loader.load(s.d.i, function (t) {
+      // fit the whole screenshot on the screen without stretching it
+      var ia = t.image.width / t.image.height, p = s.scr.geometry.parameters, sa = p.width / p.height;
+      var c = document.createElement("canvas"); c.width = sa > 1 ? 1024 : 540; c.height = Math.round(c.width / sa);
+      var g = c.getContext("2d"); g.fillStyle = "#0b0c10"; g.fillRect(0, 0, c.width, c.height);
+      var dw = ia > sa ? c.width : c.height * ia, dh = ia > sa ? c.width / ia : c.height;
+      g.drawImage(t.image, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+      put(new T.CanvasTexture(c));
+    }, undefined, function () { put(poster(s.d, s.tall)); });
+  }
+
+  var sections = [].slice.call(document.querySelectorAll("main > section"));
+  var header = document.getElementById("top"), bar = document.getElementById("bar");
+  var target = -0.0, cur = 0, drag = 0, spin = 0, mx = 0, my = 0, W = 1, Hh = 1;
+  // where we are, as a number: -1 is the opening screen, 0 the first project, and so on
+  function read() {
+    var anchors = [header].concat(sections), y = scrollY, k = 0;
+    while (k < anchors.length - 1 && anchors[k + 1].offsetTop <= y) k++;
+    var next = anchors[k + 1], f = next ? (y - anchors[k].offsetTop) / (next.offsetTop - anchors[k].offsetTop) : 0;
+    target = Math.max(0, Math.min(data.length - 1, k - 1 + Math.max(0, Math.min(1, f))));
+    atTop = y < header.offsetHeight * 0.5;
+    var d = data[Math.round(target)]; bar.style.background = d.c; bar.style.transform = "scaleX(" + y / Math.max(1, document.documentElement.scrollHeight - innerHeight) + ")";
+  }
+  var atTop = true, intro = 1;
+  function size() { W = host.clientWidth; Hh = host.clientHeight; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; read(); }
+  addEventListener("scroll", read, { passive: true });
+  addEventListener("resize", size);
+  addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } });
+  // drag the empty part of the screen to turn the device
+  var px = null;
+  addEventListener("pointerdown", function (e) { if (!e.target.closest(".sheet,.intro,.top,#menu,footer>div,a,button")) px = e.clientX; });
+  addEventListener("pointermove", function (e) { if (px !== null) { drag += (e.clientX - px) * 0.008; px = e.clientX; } });
+  function up() { px = null; }
+  addEventListener("pointerup", up); addEventListener("pointercancel", up);
+
+  var clock = new T.Clock(), look = new T.Vector3();
+  function frame() {
+    requestAnimationFrame(frame);
+    var t = still ? 0 : clock.getElapsedTime();
+    cur += (target - cur) * (still ? 1 : 0.085);
+    intro += ((atTop ? 1 : 0) - intro) * (still ? 1 : 0.06);
+    if (px === null) drag *= 0.94;
+    var a = Math.floor(cur), b = Math.min(data.length - 1, a + 1), f = cur - a, ease = f * f * (3 - 2 * f);
+    var at = spot(a).lerp(spot(b), ease), near = stations[Math.round(cur)];
+    var narrow = W <= 860;
+    // the part of the screen left free of text: right of the panel on desktop, above the sheet on a phone
+    var sheet = sections[Math.round(cur)].querySelector(".sheet");
+    var covered = narrow ? Math.min(0.8, sheet.offsetHeight / Hh) : 0, panel = narrow ? 0 : Math.min(0.46, (sheet.offsetWidth + W * 0.04) / W);
+    var top = narrow ? 62 / Hh : 0.06;
+    var freeW = narrow ? 0.9 : 1 - panel - 0.06, freeH = narrow ? Math.max(0.24, 1 - covered - top - 0.02) : 0.82;
+    var cx = narrow ? 0.5 : panel + (1 - panel) / 2, cy = narrow ? top + freeH / 2 : 0.5;
+    if (intro > 0.01) {          // opening screen: device up and to the side of the headline
+      cx += ((narrow ? 0.5 : 0.73) - cx) * intro; cy += ((narrow ? 0.28 : 0.46) - cy) * intro;
+      freeW += ((narrow ? 0.88 : 0.46) - freeW) * intro; freeH += ((narrow ? 0.36 : 0.7) - freeH) * intro;
+    }
+    var tan = Math.tan(cam.fov * Math.PI / 360);
+    var dist = Math.max(near.h / (2 * tan * freeH), near.w / (2 * tan * cam.aspect * freeW));
+    dist += Math.sin(f * Math.PI) * 5;   // pull back while flying between two projects
+    cam.position.set(at.x + mx * 1.6 + Math.sin(f * Math.PI) * 2.5, at.y + 0.7 - my * 1.2, at.z + dist);
+    look.set(at.x, at.y - 0.15, at.z); cam.lookAt(look);
+    cam.setViewOffset(W, Hh, (0.5 - cx) * W, (0.5 - cy) * Hh, W, Hh);
+    glowLight.position.set(at.x + 3, at.y + 1, at.z + 3); glowLight.color.set(near.d.c);
+    stations.forEach(function (s, i) {
+      var away = Math.abs(i - cur);
+      s.g.visible = i - cur > -0.7 && i - cur < 3.2;
+      if (away < 2.5) dress(s);
+      if (!s.g.visible) return;
+      var focus = Math.max(0, 1 - away);
+      s.dev.rotation.y = Math.sin(t * 0.5 + i) * 0.22 - (narrow ? 0.12 : 0.28) + drag * focus + (1 - focus) * 0.5;
+      s.dev.rotation.x = Math.sin(t * 0.37 + i) * 0.04;
+      s.dev.position.y = Math.sin(t * 0.8 + i) * 0.12;
+      s.orbit.rotation.z = t * 0.12 + i + cur * 1.3;
+      s.orbit.children.forEach(function (m, k) { m.rotation.x = t * 0.6 + k; m.rotation.y = t * 0.4 + k; });
+      s.bits.forEach(function (b, k) { b.visible = still || Math.sin(t * 3 + k * 1.7 + i) > -0.6; });
+    });
+    renderer.render(scene, cam);
+  }
+  (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 40px Unbounded'), document.fonts.load('600 30px "Instrument Sans"')]) : Promise.resolve())
+    .then(go, go);
+  var started = false;
+  function go() { if (started) return; started = true; size(); cur = target; frame(); }
+  setTimeout(go, 1500);
+})();
+</script>
+</body>
+</html>

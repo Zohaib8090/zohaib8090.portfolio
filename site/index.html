@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zohaib Baig: projects and case studies</title>
+<meta name="description" content="Case studies by Zohaib Baig (Zohaib8090): Zohara OS, a Rust kernel, Android apps, desktop apps, web apps and AI connectors.">
+<link rel="canonical" href="https://zohaib8090.duckdns.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zohaib Baig: projects and case studies">
+<meta property="og:description" content="Problems I found, and what I built for them.">
+<meta property="og:url" content="https://zohaib8090.duckdns.org/">
+<meta property="og:image" content="https://zohaib8090.duckdns.org/img/zohara.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070817'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%234fe3d8' stroke-width='3.5'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Zohaib Baig", "alternateName": "Zohaib8090", "sameAs": ["https://github.com/Zohaib8090"], "url": "https://zohaib8090.duckdns.org/"}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#070817;--panel:rgba(18,20,46,.84);--line:rgba(190,198,255,.16);--ink:#f2f3ff;--soft:#b6bbe2;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:Unbounded,"Instrument Sans",system-ui,sans-serif;line-height:1.08;text-wrap:balance}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#world{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0}
+#world canvas{display:block;width:100%;height:100%}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(var(--bg),transparent)}
+.top a{font:800 .9rem Unbounded,system-ui,sans-serif;text-decoration:none}
+button,.btn{font:600 .95rem "Instrument Sans",system-ui,sans-serif;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--c,#4fe3d8);z-index:6}
+main{position:relative;z-index:2;pointer-events:none}
+section,header,footer{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;position:relative}
+.sheet,.intro,footer>div,.head,.body,.links{pointer-events:auto}
+header{align-items:flex-end;padding:0 6vw 9vh}
+.intro{max-width:min(700px,46vw);display:grid;gap:16px;text-shadow:0 2px 20px var(--bg),0 0 6px var(--bg)}
+h1{font-size:clamp(2rem,4.6vw,4.4rem);font-weight:800}
+.intro .btn{text-shadow:none}
+.intro p{color:var(--soft);font-size:1.1rem;max-width:40ch}
+.intro .row{display:flex;gap:10px;flex-wrap:wrap}
+.btn,.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.project{align-items:center;padding:70px 4vw}
+.sheet{width:min(430px,40vw);max-height:calc(100svh - 100px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.head{padding:22px 24px 6px}
+.kind{color:var(--c);font-weight:600;font-size:.9rem;margin-bottom:6px}
+h2{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:800}
+.tag{margin-top:10px;font-size:1.08rem;color:var(--soft)}
+.body{padding:4px 24px;overflow:auto}
+.body h3{font-size:.98rem;color:var(--c);margin:16px 0 4px}
+.body ul{padding-left:18px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:18px 0 8px;font-size:.92rem}
+dt{color:var(--soft)}
+.links{display:flex;gap:10px;flex-wrap:wrap;padding:14px 24px 20px}
+.more{display:none}
+footer{align-items:center;justify-content:center;padding:80px 20px;background:rgba(7,8,23,.92)}
+footer>div{max-width:560px;display:grid;gap:16px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer span{color:var(--soft)}
+#menu{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;padding:72px 6vw 40px}
+#menu[hidden]{display:none}
+#menu .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px}
+#menu h3{color:var(--c);margin-bottom:8px}
+#menu a{display:block;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+#close{position:fixed;top:10px;right:16px}
+@media (max-width:860px){
+  .project{align-items:flex-end;padding:0}
+  .sheet{width:100%;max-height:78svh;border-radius:22px 22px 0 0;border-width:3px 0 0;background:rgba(15,17,40,.93)}
+  .head{padding:16px 20px 0}
+  h2{font-size:1.55rem}
+  .tag{margin-top:6px;font-size:1rem}
+  .body{display:none;padding:0 20px}
+  .sheet.open .body{display:block}
+  .links{padding:12px 20px calc(16px + env(safe-area-inset-bottom));gap:8px}
+  .links>*{flex:1 1 auto;padding:10px 12px}
+  .more{display:inline-flex;flex-basis:100%;order:-1}
+  header{padding:0 20px 40px}
+  .intro{max-width:700px}
+  h1{font-size:clamp(1.9rem,9vw,3rem)}
+}
+body.flat #world{display:none}
+</style>
+</head>
+<body>
+<div id="world" aria-hidden="true"></div>
+<div id="bar"></div>
+<div class="top"><a href="#top">Zohaib Baig</a><button id="open" type="button">All projects</button></div>
+<div id="menu" hidden><button id="close" type="button">Close</button><div class="grid"><div style="--c:#4fe3d8"><h3>Zohara OS</h3><a href="#p-zohara-os">Zohara OS</a><a href="#p-zohara-settings">Zohara Settings</a><a href="#p-zohara-store">Zohara Store</a><a href="#p-zohara-desktop">Zohara Desktop</a><a href="#p-zohara-packages">Zohara Packages</a><a href="#p-update-approvals">Update Approvals</a><a href="#p-a-rust-kernel">A Rust Kernel</a></div><div style="--c:#ffc15c"><h3>Desktop</h3><a href="#p-zohara-agent">Zohara Agent</a><a href="#p-zohara-terminal">Zohara Terminal</a><a href="#p-zohara-link">Zohara Link</a><a href="#p-zohara-apps">Zohara Apps</a><a href="#p-cone-player">Cone Player</a><a href="#p-android-emulator-kit">Android Emulator Kit</a><a href="#p-screen-blur">Screen Blur</a></div><div style="--c:#ff7a6b"><h3>Phone apps</h3><a href="#p-kodrixide">KodrixIDE</a><a href="#p-kodrix-ai-agent">Kodrix AI Agent</a><a href="#p-kodrix-marketplace">Kodrix Marketplace</a><a href="#p-lock-clock">Lock Clock</a><a href="#p-tasknest">TaskNest</a><a href="#p-network-firewall">Network Firewall</a><a href="#p-namaz-times">Namaz Times</a><a href="#p-streamvibely">StreamVibely</a></div><div style="--c:#b09bff"><h3>Web</h3><a href="#p-release-dashboard">Release Dashboard</a><a href="#p-zohara-website">Zohara Website</a><a href="#p-kodrix-website">Kodrix Website</a><a href="#p-retro-emu">retro-EMU</a><a href="#p-unit-converter">Unit Converter</a><a href="#p-keep-alive">Keep Alive</a><a href="#p-releases-tracker">Releases Tracker</a><a href="#p-spoton">Spoton</a><a href="#p-streamverse">StreamVerse</a></div><div style="--c:#8be36a"><h3>AI connectors</h3><a href="#p-github-mcp">GitHub-MCP</a><a href="#p-spotify-mcp">Spotify MCP</a></div></div></div>
+<main>
+<header id="top"><div class="intro">
+  <h1>Problems I found, and what I built for them.</h1>
+  <p>33 projects, from an operating system to phone apps. Scroll to fly between them.</p>
+  <div class="row"><a class="btn" href="#p-zohara-os">Start with Zohara OS</a><a class="btn ghost" href="https://github.com/Zohaib8090">GitHub</a></div>
+</div></header>
+<section class="project" id="p-zohara-os" style="--c:#4fe3d8">
+<div class="sheet"><div class="head"><p class="kind">Zohara OS</p><h2>Zohara OS</h2><p class="tag">A Linux that feels like home to Windows users</p></div>
+<div class="body"><h3>The problem</h3><p>People leaving Windows meet an unfamiliar desktop, setup in a terminal and driver trouble, and many give up.</p><h3>Who it is for</h3><p>Windows users who want Linux without relearning their computer.</p>
+<h3>How it solves it</h3><ul><li>Arch Linux with the Zen kernel and KDE Plasma</li><li>Windows-style taskbar and Start menu</li><li>Its own Settings app and software store</li><li>Installable ISO with NVIDIA support</li></ul><dl><dt>Built with</dt><dd>Arch Linux, KDE Plasma, Rust</dd><dt>Status</dt><dd>Released as 1.1; young project</dd></dl></div>
+<div class="links"><a class="btn" href="https://zohara-website.onrender.com/">Open live</a><a class="btn ghost" href="https://github.com/Zohaib8090/zohara">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-zohara-settings" style="--c:#4fe3d8">
+<div class="sheet"><div class="head"><p class="kind">Zohara OS</p><h2>Zohara Settings</h2><p class="tag">One Settings app that changes the real system</p></div>
+<div class="body"><h3>The problem</h3><p>Linux settings are spread over many tools, and some tasks still need typed commands.</p><h3>Who it is for</h3><p>Zohara users, especially those used to Windows 11 Settings.</p>
+<h3>How it solves it</h3><ul><li>Windows 11-style layout with a left rail</li><li>Talks to NetworkManager, BlueZ and UPower over D-Bus</li><li>Updates, drives, apps and permissions in one place</li></ul><dl><dt>Built with</dt><dd>Rust, GTK4, libadwaita</dd><dt>Status</dt><dd>In active development</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-settings">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-zohara-store" style="--c:#4fe3d8">
+<div class="sheet"><div class="head"><p class="kind">Zohara OS</p><h2>Zohara Store</h2><p class="tag">Install software by pressing a button</p></div>
+<div class="body"><h3>The problem</h3><p>Finding and updating software on Linux often means knowing package names and commands.</p><h3>Who it is for</h3><p>Everyone using Zohara OS.</p>
+<h3>How it solves it</h3><ul><li>Browse and install apps in a graphical store</li><li>Flatpak apps, with the community AUR behind a warning</li><li>Updates follow approved, signed dates</li></ul><dl><dt>Built with</dt><dd>Rust, GTK4</dd><dt>Status</dt><dd>Part of Zohara OS</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-zohara-desktop" style="--c:#4fe3d8">
+<div class="sheet"><div class="head"><p class="kind">Zohara OS</p><h2>Zohara Desktop</h2><p class="tag">A desktop written from the ground up</p></div>
+<div class="body"><h3>The problem</h3><p>A system built on another desktop is limited to what that desktop allows you to change.</p><h3>Who it is for</h3><p>Experimenters who want to try Zohara&#x27;s own shell.</p>
+<h3>How it solves it</h3><ul><li>Its own Wayland compositor on Smithay</li><li>Shell with bars and Start menu, plus a lock screen</li><li>Every part sized through preset files</li></ul><dl><dt>Built with</dt><dd>Rust, Wayland</dd><dt>Status</dt><dd>Experimental: tried in virtual machines only</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-desktop">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-zohara-agent" style="--c:#ffc15c">
+<div class="sheet"><div class="head"><p class="kind">Desktop</p><h2>Zohara Agent</h2><p class="tag">An AI assistant that asks before it acts</p></div>
+<div class="body"><h3>The problem</h3><p>Chat assistants can describe a fix but cannot carry it out, and giving one full control is risky.</p><h3>Who it is for</h3><p>People who want an assistant that works on their own computer.</p>
+<h3>How it solves it</h3><ul><li>Tools for files, shell, screenshots and processes</li><li>A permission policy, approval dialogs and an audit log</li><li>Choice of model providers; keys kept in the system keyring</li><li>Desktop, web, Android and terminal versions</li></ul><dl><dt>Built with</dt><dd>Rust, GTK4, Kotlin</dd><dt>Status</dt><dd>In active development</dd></dl></div>
+<div class="links"><a class="btn" href="https://zohara-agent.duckdns.org/">Open live</a><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-agent">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-zohara-terminal" style="--c:#ffc15c">
+<div class="sheet"><div class="head"><p class="kind">Desktop</p><h2>Zohara Terminal</h2><p class="tag">One terminal for beginners and experts</p></div>
+<div class="body"><h3>The problem</h3><p>Terminals frighten beginners, while friendly ones tend to limit experienced users.</p><h3>Who it is for</h3><p>Beginners, everyday users, developers and power users on Arch-based Linux.</p>
+<h3>How it solves it</h3><ul><li>Warnings for destructive commands and safe paste</li><li>Sessions you can detach and reattach, searchable history</li><li>A layered workspace of 25 crates</li></ul><dl><dt>Built with</dt><dd>Rust</dd><dt>Status</dt><dd>In development</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-terminal">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-zohara-link" style="--c:#ffc15c">
+<div class="sheet"><div class="head"><p class="kind">Desktop</p><h2>Zohara Link</h2><p class="tag">Your phone and your Linux computer, connected</p></div>
+<div class="body"><h3>The problem</h3><p>Moving text, files and notifications between a phone and a Linux PC takes cables or cloud services.</p><h3>Who it is for</h3><p>People with an Android phone and a Zohara desktop.</p>
+<h3>How it solves it</h3><ul><li>Finds the computer on the local network</li><li>Encrypted with TLS, paired by PIN</li><li>Clipboard, files, notifications and remote input</li></ul><dl><dt>Built with</dt><dd>Kotlin, Rust</dd><dt>Status</dt><dd>In development</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-link">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-zohara-apps" style="--c:#ffc15c">
+<div class="sheet"><div class="head"><p class="kind">Desktop</p><h2>Zohara Apps</h2><p class="tag">Smaller tools that ship with the system</p></div>
+<div class="body"><h3>The problem</h3><p>Early system tools were written in a heavier Python and Qt stack.</p><h3>Who it is for</h3><p>Zohara users.</p>
+<h3>How it solves it</h3><ul><li>A Rust workspace, one package per tool</li><li>Replacements for update and user manager tools are planned</li></ul><dl><dt>Built with</dt><dd>Rust</dd><dt>Status</dt><dd>Early: mostly stubs</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-apps">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-zohara-packages" style="--c:#4fe3d8">
+<div class="sheet"><div class="head"><p class="kind">Zohara OS</p><h2>Zohara Packages</h2><p class="tag">How updates reach installed computers</p></div>
+<div class="body"><h3>The problem</h3><p>Zohara&#x27;s own programs need updates without reinstalling the system.</p><h3>Who it is for</h3><p>Everyone running Zohara OS.</p>
+<h3>How it solves it</h3><ul><li>A package repository that pacman reads</li><li>Stable, beta and alpha channels</li><li>Builds published by CI</li></ul><dl><dt>Built with</dt><dd>Shell, GitHub Actions</dd><dt>Status</dt><dd>Running</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-packages">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-update-approvals" style="--c:#4fe3d8">
+<div class="sheet"><div class="head"><p class="kind">Zohara OS</p><h2>Update Approvals</h2><p class="tag">Updates that were checked first</p></div>
+<div class="body"><h3>The problem</h3><p>A rolling distribution can break a computer when an untested update arrives.</p><h3>Who it is for</h3><p>Zohara users.</p>
+<h3>How it solves it</h3><ul><li>Computers follow a pinned date, not live Arch</li><li>The date is signed; tampered or older files are refused</li></ul><dl><dt>Built with</dt><dd>Shell, minisign</dd><dt>Status</dt><dd>Running</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-pipeline">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-release-dashboard" style="--c:#b09bff">
+<div class="sheet"><div class="head"><p class="kind">Web</p><h2>Release Dashboard</h2><p class="tag">Publish a build with one click</p></div>
+<div class="body"><h3>The problem</h3><p>Publishing packages by hand is slow, and the first publisher lost its database on every run.</p><h3>Who it is for</h3><p>The Zohara maintainer.</p>
+<h3>How it solves it</h3><ul><li>Rust web dashboard with GitHub sign-in</li><li>Checks a build before publishing it</li><li>Promotes ISOs to the download server</li></ul><dl><dt>Built with</dt><dd>Rust</dd><dt>Status</dt><dd>Running</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-updates-system">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-zohara-website" style="--c:#b09bff">
+<div class="sheet"><div class="head"><p class="kind">Web</p><h2>Zohara Website</h2><p class="tag">The public face of Zohara OS</p></div>
+<div class="body"><h3>The problem</h3><p>A new operating system needs a place that shows it honestly and offers the download.</p><h3>Who it is for</h3><p>Anyone curious about Zohara.</p>
+<h3>How it solves it</h3><ul><li>Plain HTML and CSS, works without JavaScript</li><li>Real screenshots</li><li>Counts downloads with no cookies or IP addresses</li></ul><dl><dt>Built with</dt><dd>HTML, CSS</dd><dt>Status</dt><dd>Live</dd></dl></div>
+<div class="links"><a class="btn" href="https://zohara-website.onrender.com/">Open live</a><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-website">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-a-rust-kernel" style="--c:#4fe3d8">
+<div class="sheet"><div class="head"><p class="kind">Zohara OS</p><h2>A Rust Kernel</h2><p class="tag">Writing a kernel to learn how one works</p></div>
+<div class="body"><h3>The problem</h3><p>Using an operating system does not show you how memory, tasks or disks actually work.</p><h3>Who it is for</h3><p>Its author, as an experiment.</p>
+<h3>How it solves it</h3><ul><li>Bare-metal Rust for x86_64</li><li>Paging, heap, processes and system calls</li><li>FAT32, ext2 and disk drivers, with a shell</li></ul><dl><dt>Built with</dt><dd>Rust, no_std</dd><dt>Status</dt><dd>Experimental, archived</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-os">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-kodrixide" style="--c:#ff7a6b">
+<div class="sheet"><div class="head"><p class="kind">Phone apps</p><h2>KodrixIDE</h2><p class="tag">A full IDE that runs on an Android phone</p></div>
+<div class="body"><h3>The problem</h3><p>Many people have a phone but no computer, and mobile code editors often depend on Termux or a remote server.</p><h3>Who it is for</h3><p>Students and developers who code on a phone.</p>
+<h3>How it solves it</h3><ul><li>Runs natively on the device</li><li>Clone repositories and install npm packages</li><li>Python, C compiling, a dev server and an AI agent</li></ul><dl><dt>Built with</dt><dd>Android, Kotlin, C</dd><dt>Status</dt><dd>Not actively maintained</dd></dl></div>
+<div class="links"><a class="btn" href="https://kodrixide.duckdns.org/">Open live</a><a class="btn ghost" href="https://github.com/Zohaib8090/KodrixIDE">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-kodrix-ai-agent" style="--c:#ff7a6b">
+<div class="sheet"><div class="head"><p class="kind">Phone apps</p><h2>Kodrix AI Agent</h2><p class="tag">Describe an app and build it on your phone</p></div>
+<div class="body"><h3>The problem</h3><p>Turning an idea into an Android app normally needs a computer and a toolchain.</p><h3>Who it is for</h3><p>People who want to make apps from a phone.</p>
+<h3>How it solves it</h3><ul><li>Several AI providers</li><li>Editor, chat, preview and terminal</li><li>An embedded Linux environment</li><li>APK builds through GitHub Actions</li></ul><dl><dt>Built with</dt><dd>Kotlin, Jetpack Compose</dd><dt>Status</dt><dd>In development</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/kodrix-ai-agent">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-kodrix-website" style="--c:#b09bff">
+<div class="sheet"><div class="head"><p class="kind">Web</p><h2>Kodrix Website</h2><p class="tag">Landing page and docs for KodrixIDE</p></div>
+<div class="body"><h3>The problem</h3><p>An app needs somewhere to explain itself and document how to use it.</p><h3>Who it is for</h3><p>KodrixIDE users.</p>
+<h3>How it solves it</h3><ul><li>Landing page</li><li>Documentation page</li></ul><dl><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd><dt>Status</dt><dd>Source available</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/KodrixWebsite">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-kodrix-marketplace" style="--c:#ff7a6b">
+<div class="sheet"><div class="head"><p class="kind">Phone apps</p><h2>Kodrix Marketplace</h2><p class="tag">Extensions and runtimes for KodrixIDE</p></div>
+<div class="body"><h3>The problem</h3><p>Large binaries do not belong in the app&#x27;s own repository.</p><h3>Who it is for</h3><p>KodrixIDE users.</p>
+<h3>How it solves it</h3><ul><li>JSON registries of extensions and Node.js versions</li><li>Large files shipped as GitHub release assets</li></ul><dl><dt>Built with</dt><dd>JSON, GitHub Releases</dd><dt>Status</dt><dd>Supports KodrixIDE</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/KodrixMarketplace">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-lock-clock" style="--c:#ff7a6b">
+<div class="sheet"><div class="head"><p class="kind">Phone apps</p><h2>Lock Clock</h2><p class="tag">Always-on-display style for phones without one</p></div>
+<div class="body"><h3>The problem</h3><p>Many Android phones, including mid-range ones, have no always-on display.</p><h3>Who it is for</h3><p>Owners of phones without AOD.</p>
+<h3>How it solves it</h3><ul><li>Dark AMOLED clock over the lock screen</li><li>88 clock styles, widgets and a music card</li><li>Charging display and update notices</li></ul><dl><dt>Built with</dt><dd>Java</dd><dt>Status</dt><dd>Released; tested on a Galaxy A26</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/lock-clock">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-tasknest" style="--c:#ff7a6b">
+<div class="sheet"><div class="head"><p class="kind">Phone apps</p><h2>TaskNest</h2><p class="tag">Tasks, reminders and notes that stay on your phone</p></div>
+<div class="body"><h3>The problem</h3><p>To-do apps often ask for an account and keep your notes on their servers.</p><h3>Who it is for</h3><p>People who want private reminders.</p>
+<h3>How it solves it</h3><ul><li>Exact-time alarms</li><li>Notes and checklists attached to tasks</li><li>No account and no server</li></ul><dl><dt>Built with</dt><dd>Kotlin, Jetpack Compose</dd><dt>Status</dt><dd>In development</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/Tasky-reminders">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-network-firewall" style="--c:#ff7a6b">
+<div class="sheet"><div class="head"><p class="kind">Phone apps</p><h2>Network Firewall</h2><p class="tag">Choose which apps may use the internet</p></div>
+<div class="body"><h3>The problem</h3><p>Android does not give simple per-app control over network access, and many tools need root.</p><h3>Who it is for</h3><p>People who care about privacy or limited data.</p>
+<h3>How it solves it</h3><ul><li>Per-app rules for Wi-Fi and mobile data</li><li>Schedules, profiles and a global lock</li><li>Local VPN service; nothing is sent to a server</li></ul><dl><dt>Built with</dt><dd>Kotlin</dd><dt>Status</dt><dd>In development</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/Network-Firewall">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-namaz-times" style="--c:#ff7a6b">
+<div class="sheet"><div class="head"><p class="kind">Phone apps</p><h2>Namaz Times</h2><p class="tag">Prayer times, alarms and Qibla</p></div>
+<div class="body"><h3>The problem</h3><p>Prayer times change daily and differ between methods of calculation.</p><h3>Who it is for</h3><p>Muslims who want timely reminders.</p>
+<h3>How it solves it</h3><ul><li>Hanafi and Shafi&#x27;i calculations</li><li>Exact-time alarms</li><li>Qibla compass and tasbih counter</li></ul><dl><dt>Built with</dt><dd>Kotlin, Jetpack Compose</dd><dt>Status</dt><dd>Released</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/namaz-times">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-streamvibely" style="--c:#ff7a6b">
+<div class="sheet"><div class="head"><p class="kind">Phone apps</p><h2>StreamVibely</h2><p class="tag">One music app for phone, desktop and web</p></div>
+<div class="body"><h3>The problem</h3><p>Building the same app three times is slow and the versions drift apart.</p><h3>Who it is for</h3><p>Music listeners on several devices.</p>
+<h3>How it solves it</h3><ul><li>Shared Kotlin code with Compose Multiplatform</li><li>Material 3 Expressive design</li></ul><dl><dt>Built with</dt><dd>Kotlin</dd><dt>Status</dt><dd>Phase 0: only desktop has been run</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/Streamvibely_by_zohaib">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-cone-player" style="--c:#ffc15c">
+<div class="sheet"><div class="head"><p class="kind">Desktop</p><h2>Cone Player</h2><p class="tag">A designer&#x27;s VLC redesign, made real</p></div>
+<div class="body"><h3>The problem</h3><p>VLC plays almost anything, but its interface and preferences are hard to navigate.</p><h3>Who it is for</h3><p>VLC users who want a modern interface.</p>
+<h3>How it solves it</h3><ul><li>A real VLC 4 fork, not a skin</li><li>Design by Juxtopposed, built and compared screen by screen</li><li>Also fixes some bugs in VLC 4</li></ul><dl><dt>Built with</dt><dd>C, C++, Qt</dd><dt>Status</dt><dd>Fork of vlc-redesign-juxtopposed</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/redesigned-vlc">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-github-mcp" style="--c:#8be36a">
+<div class="sheet"><div class="head"><p class="kind">AI connectors</p><h2>GitHub-MCP</h2><p class="tag">Let an AI assistant work on GitHub safely</p></div>
+<div class="body"><h3>The problem</h3><p>Connecting an AI to GitHub often means pasting a personal access token that can leak.</p><h3>Who it is for</h3><p>People who use AI assistants with their own repositories.</p>
+<h3>How it solves it</h3><ul><li>OAuth sign-in, no pasted token</li><li>Encrypted stateless tokens, no database</li><li>Locked to an allowed list of users</li></ul><dl><dt>Built with</dt><dd>JavaScript</dd><dt>Status</dt><dd>Working</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/GitHub-MCP">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-spotify-mcp" style="--c:#8be36a">
+<div class="sheet"><div class="head"><p class="kind">AI connectors</p><h2>Spotify MCP</h2><p class="tag">Control Spotify by asking</p></div>
+<div class="body"><h3>The problem</h3><p>AI assistants cannot reach your whole Spotify library on their own.</p><h3>Who it is for</h3><p>Spotify listeners using Claude, ChatGPT or Grok.</p>
+<h3>How it solves it</h3><ul><li>Playback, search, playlists and library</li><li>No database; logins are encrypted</li><li>Stays signed in across restarts</li></ul><dl><dt>Built with</dt><dd>Python</dd><dt>Status</dt><dd>Working</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/Spotify-mcp">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-retro-emu" style="--c:#b09bff">
+<div class="sheet"><div class="head"><p class="kind">Web</p><h2>retro-EMU</h2><p class="tag">Play NES games in a browser tab</p></div>
+<div class="body"><h3>The problem</h3><p>Emulators usually need installing and setting up.</p><h3>Who it is for</h3><p>Retro game fans with their own game files.</p>
+<h3>How it solves it</h3><ul><li>Drag and drop a file to play</li><li>Save states and speed control</li><li>Keyboard and gamepad</li></ul><dl><dt>Built with</dt><dd>React, jsnes</dd><dt>Status</dt><dd>Live</dd></dl></div>
+<div class="links"><a class="btn" href="https://retro-emu.vercel.app/">Open live</a><a class="btn ghost" href="https://github.com/Zohaib8090/retro-EMU">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-unit-converter" style="--c:#b09bff">
+<div class="sheet"><div class="head"><p class="kind">Web</p><h2>Unit Converter</h2><p class="tag">15 kinds of units in one page</p></div>
+<div class="body"><h3>The problem</h3><p>Converting units means searching again every time.</p><h3>Who it is for</h3><p>Students and anyone doing quick sums.</p>
+<h3>How it solves it</h3><ul><li>15 categories with search</li><li>Favourites and history stored in your browser</li></ul><dl><dt>Built with</dt><dd>React, TypeScript</dd><dt>Status</dt><dd>Live</dd></dl></div>
+<div class="links"><a class="btn" href="https://unitconvertor.duckdns.org/">Open live</a><a class="btn ghost" href="https://github.com/Zohaib8090/unit-changer">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-keep-alive" style="--c:#b09bff">
+<div class="sheet"><div class="head"><p class="kind">Web</p><h2>Keep Alive</h2><p class="tag">Stop free servers from falling asleep</p></div>
+<div class="body"><h3>The problem</h3><p>Free Render services sleep when idle, so the next visitor waits.</p><h3>Who it is for</h3><p>Developers on free hosting.</p>
+<h3>How it solves it</h3><ul><li>Pings a list of addresses every 14 minutes</li><li>Web page to manage the list</li></ul><dl><dt>Built with</dt><dd>Node.js, React</dd><dt>Status</dt><dd>Working</dd></dl></div>
+<div class="links"><a class="btn" href="https://keeponline.duckdns.org/">Open live</a><a class="btn ghost" href="https://github.com/Zohaib8090/render-keep-alive-service">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-releases-tracker" style="--c:#b09bff">
+<div class="sheet"><div class="head"><p class="kind">Web</p><h2>Releases Tracker</h2><p class="tag">See how often your releases are downloaded</p></div>
+<div class="body"><h3>The problem</h3><p>GitHub does not chart release downloads for you.</p><h3>Who it is for</h3><p>Developers who ship releases.</p>
+<h3>How it solves it</h3><ul><li>Pick a repository</li><li>Metrics, charts and a release table</li></ul><dl><dt>Built with</dt><dd>TypeScript, React</dd><dt>Status</dt><dd>Source available</dd></dl></div>
+<div class="links"><a class="btn" href="https://github-releses-tracker.onrender.com/">Open live</a><a class="btn ghost" href="https://github.com/Zohaib8090/github-releses-tracker">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-android-emulator-kit" style="--c:#ffc15c">
+<div class="sheet"><div class="head"><p class="kind">Desktop</p><h2>Android Emulator Kit</h2><p class="tag">An Android emulator without Android Studio</p></div>
+<div class="body"><h3>The problem</h3><p>Getting one Android emulator normally means installing all of Android Studio.</p><h3>Who it is for</h3><p>Windows users who need to test apps.</p>
+<h3>How it solves it</h3><ul><li>Scripts set up a standalone SDK</li><li>Creates a Galaxy S25 Ultra style device</li><li>A window to launch it</li></ul><dl><dt>Built with</dt><dd>JavaScript, scripts</dd><dt>Status</dt><dd>Source available</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/andriod-emu">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-spoton" style="--c:#b09bff">
+<div class="sheet"><div class="head"><p class="kind">Web</p><h2>Spoton</h2><p class="tag">A music and video streaming experiment</p></div>
+<div class="body"><h3>The problem</h3><p>Streaming sites interrupt listening and crowd the screen.</p><h3>Who it is for</h3><p>An experiment in streaming interfaces.</p>
+<h3>How it solves it</h3><ul><li>Next.js interface with smooth transitions</li><li>Searches YouTube content</li><li>Preferences saved with Firebase</li></ul><dl><dt>Built with</dt><dd>TypeScript, Next.js</dd><dt>Status</dt><dd>Experimental</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/Spoton-web">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-streamverse" style="--c:#b09bff">
+<div class="sheet"><div class="head"><p class="kind">Web</p><h2>StreamVerse</h2><p class="tag">A movie streaming web app experiment</p></div>
+<div class="body"><h3>The problem</h3><p>An exploration of how a streaming service&#x27;s interface is put together.</p><h3>Who it is for</h3><p>Developers who want to study or contribute.</p>
+<h3>How it solves it</h3><ul><li>Web application</li><li>Open to forks and suggestions</li></ul><dl><dt>Built with</dt><dd>TypeScript</dd><dt>Status</dt><dd>Experimental</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/web-platform">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<section class="project" id="p-screen-blur" style="--c:#ffc15c">
+<div class="sheet"><div class="head"><p class="kind">Desktop</p><h2>Screen Blur</h2><p class="tag">Just started</p></div>
+<div class="body"><h3>The problem</h3><p>Not written up yet.</p><h3>Who it is for</h3><p>To be decided.</p>
+<h3>How it solves it</h3><ul><li>The repository holds only its license so far</li></ul><dl><dt>Built with</dt><dd>Not chosen yet</dd><dt>Status</dt><dd>Just started</dd></dl></div>
+<div class="links"><a class="btn ghost" href="https://github.com/Zohaib8090/Screen-blur">View code</a><button class="more" type="button" aria-expanded="false">Read case study</button></div></div></section>
+<footer id="end"><div>
+  <h2>Forks I work from</h2>
+  <p>Started by other people; the original is named.</p>
+  <ul><li><a href="https://github.com/Zohaib8090/moonlight-android-adv">Moonlight for Android</a> <span>from moonlight-stream/moonlight-android</span></li><li><a href="https://github.com/Zohaib8090/new-pipe-advanced-">NewPipe</a> <span>from TeamNewPipe/NewPipe</span></li><li><a href="https://github.com/Zohaib8090/OuterTune-zohaib">OuterTune</a> <span>from OuterTune/OuterTune</span></li><li><a href="https://github.com/Zohaib8090/hermes-agent">Hermes Agent</a> <span>from NousResearch/hermes-agent</span></li><li><a href="https://github.com/Zohaib8090/next.js">Next.js</a> <span>from vercel/next.js</span></li></ul>
+  <p><a class="btn" href="https://github.com/Zohaib8090">See everything on GitHub</a></p>
+</div></footer>
+</main>
+<script>
+(function () {
+  var menu = document.getElementById("menu");
+  function show(v) { menu.hidden = !v; document.body.style.overflow = v ? "hidden" : ""; }
+  document.getElementById("open").onclick = function () { show(true); };
+  document.getElementById("close").onclick = function () { show(false); };
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") show(false); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") show(false); });
+  [].forEach.call(document.querySelectorAll(".more"), function (b) {
+    b.onclick = function () {
+      var open = b.closest(".sheet").classList.toggle("open");
+      b.setAttribute("aria-expanded", open); b.textContent = open ? "Close case study" : "Read case study";
+      dispatchEvent(new Event("scroll"));
+    };
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var T = window.THREE, data = [{"n": "Zohara OS", "c": "#4fe3d8", "s": "monitor", "i": "img/zohara.webp", "f": null, "t": "A Linux that feels like home to Windows users"}, {"n": "Zohara Settings", "c": "#4fe3d8", "s": "monitor", "i": "img/settings.webp", "f": null, "t": "One Settings app that changes the real system"}, {"n": "Zohara Store", "c": "#4fe3d8", "s": "monitor", "i": "img/store.webp", "f": null, "t": "Install software by pressing a button"}, {"n": "Zohara Desktop", "c": "#4fe3d8", "s": "monitor", "i": "img/zdesktop.webp", "f": null, "t": "A desktop written from the ground up"}, {"n": "Zohara Agent", "c": "#ffc15c", "s": "phone", "i": "img/agent.webp", "f": null, "t": "An AI assistant that asks before it acts"}, {"n": "Zohara Terminal", "c": "#ffc15c", "s": "monitor", "i": null, "f": ["You type", "Safety check", "Shell runs"], "t": "One terminal for beginners and experts"}, {"n": "Zohara Link", "c": "#ffc15c", "s": "phone", "i": null, "f": ["Phone", "Local network, TLS", "Computer"], "t": "Your phone and your Linux computer, connected"}, {"n": "Zohara Apps", "c": "#ffc15c", "s": "server", "i": null, "f": ["Old tools", "Rust rewrite", "Packages"], "t": "Smaller tools that ship with the system"}, {"n": "Zohara Packages", "c": "#4fe3d8", "s": "server", "i": null, "f": ["Source", "CI build", "Your computer"], "t": "How updates reach installed computers"}, {"n": "Update Approvals", "c": "#4fe3d8", "s": "server", "i": null, "f": ["Approve a date", "Sign it", "Store verifies"], "t": "Updates that were checked first"}, {"n": "Release Dashboard", "c": "#b09bff", "s": "server", "i": null, "f": ["Build passes", "One click", "Published"], "t": "Publish a build with one click"}, {"n": "Zohara Website", "c": "#b09bff", "s": "monitor", "i": "img/zohara.webp", "f": null, "t": "The public face of Zohara OS"}, {"n": "A Rust Kernel", "c": "#4fe3d8", "s": "chip", "i": null, "f": ["Boot", "Kernel", "Shell"], "t": "Writing a kernel to learn how one works"}, {"n": "KodrixIDE", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Clone", "Edit", "Run"], "t": "A full IDE that runs on an Android phone"}, {"n": "Kodrix AI Agent", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Describe", "Generate code", "Install APK"], "t": "Describe an app and build it on your phone"}, {"n": "Kodrix Website", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Discover", "Read docs", "Get app"], "t": "Landing page and docs for KodrixIDE"}, {"n": "Kodrix Marketplace", "c": "#ff7a6b", "s": "server", "i": null, "f": ["Registry", "Release asset", "IDE"], "t": "Extensions and runtimes for KodrixIDE"}, {"n": "Lock Clock", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Lock phone", "Clock fades in", "Glance"], "t": "Always-on-display style for phones without one"}, {"n": "TaskNest", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Write task", "Set alarm", "Get reminded"], "t": "Tasks, reminders and notes that stay on your phone"}, {"n": "Network Firewall", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["App connects", "Local rule", "Allow or block"], "t": "Choose which apps may use the internet"}, {"n": "Namaz Times", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["Location", "Calculate", "Alarm"], "t": "Prayer times, alarms and Qibla"}, {"n": "StreamVibely", "c": "#ff7a6b", "s": "phone", "i": null, "f": ["One codebase", "Compose", "Three targets"], "t": "One music app for phone, desktop and web"}, {"n": "Cone Player", "c": "#ffc15c", "s": "monitor", "i": "img/cone.webp", "f": null, "t": "A designer's VLC redesign, made real"}, {"n": "GitHub-MCP", "c": "#8be36a", "s": "server", "i": null, "f": ["Assistant", "OAuth connector", "GitHub"], "t": "Let an AI assistant work on GitHub safely"}, {"n": "Spotify MCP", "c": "#8be36a", "s": "server", "i": null, "f": ["You ask", "MCP server", "Spotify"], "t": "Control Spotify by asking"}, {"n": "retro-EMU", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Drop file", "Emulate", "Play"], "t": "Play NES games in a browser tab"}, {"n": "Unit Converter", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Pick unit", "Type value", "Result"], "t": "15 kinds of units in one page"}, {"n": "Keep Alive", "c": "#b09bff", "s": "server", "i": null, "f": ["Timer", "Ping", "Stays awake"], "t": "Stop free servers from falling asleep"}, {"n": "Releases Tracker", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Repository", "GitHub API", "Charts"], "t": "See how often your releases are downloaded"}, {"n": "Android Emulator Kit", "c": "#ffc15c", "s": "phone", "i": null, "f": ["Run setup", "Create device", "Launch"], "t": "An Android emulator without Android Studio"}, {"n": "Spoton", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Search", "Pick", "Listen"], "t": "A music and video streaming experiment"}, {"n": "StreamVerse", "c": "#b09bff", "s": "monitor", "i": null, "f": ["Browse", "Choose", "Watch"], "t": "A movie streaming web app experiment"}, {"n": "Screen Blur", "c": "#ffc15c", "s": "phone", "i": null, "f": ["Idea", "Build", "Release"], "t": "Just started"}], host = document.getElementById("world"), renderer;
+  try { renderer = new T.WebGLRenderer({ antialias: true }); } catch (e) { document.body.classList.add("flat"); return; }
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  host.appendChild(renderer.domElement);
+  var scene = new T.Scene(); scene.background = new T.Color(0x070817); scene.fog = new T.Fog(0x070817, 16, 62);
+  var cam = new T.PerspectiveCamera(42, 1, 0.1, 200);
+  scene.add(new T.HemisphereLight(0xc9d0ff, 0x1a1030, 0.75));
+  var key = new T.DirectionalLight(0xffffff, 0.65); key.position.set(4, 8, 7); scene.add(key);
+  var glowLight = new T.PointLight(0x4fe3d8, 1.4, 18); scene.add(glowLight);
+  var GAP = 17;
+  function spot(i) { return new T.Vector3(Math.sin(i * 0.9) * 4.5, Math.sin(i * 0.55) * 0.8, -i * GAP); }
+
+  // floor, stars, and a ribbon of light joining the projects
+  var grid = new T.GridHelper(700, 260, 0x30377a, 0x1b2050); grid.position.set(0, -3.6, -250); scene.add(grid);
+  var n = 1400, pos = new Float32Array(n * 3), seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var s = 0; s < n; s++) { pos[s * 3] = (rnd() - 0.5) * 90; pos[s * 3 + 1] = rnd() * 36 - 4; pos[s * 3 + 2] = 14 - rnd() * (data.length * GAP + 40); }
+  var sg = new T.BufferGeometry(); sg.setAttribute("position", new T.BufferAttribute(pos, 3));
+  scene.add(new T.Points(sg, new T.PointsMaterial({ color: 0xaab4ff, size: 0.09 })));
+  var path = data.map(function (_, i) { var p = spot(i); p.y = -3.3; return p; });
+  scene.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path), data.length * 24, 0.05, 6), new T.MeshBasicMaterial({ color: 0x6c7cff })));
+
+  // the pictures on the screens: a real screenshot, or the project's name and how it works
+  function wrap(g, text, x, y, max, lh) {
+    var line = "";
+    text.split(" ").forEach(function (w) { if (g.measureText(line + w).width > max && line) { g.fillText(line.trim(), x, y); y += lh; line = ""; } line += w + " "; });
+    g.fillText(line.trim(), x, y); return y;
+  }
+  function poster(d, tall) {
+    var W = tall ? 540 : 1024, H = tall ? 1100 : 640, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d"), grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#171a3d"); grad.addColorStop(1, "#0a0b1f"); g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    g.fillStyle = d.c; g.fillRect(0, 0, W, 14);
+    g.fillStyle = "#f2f3ff"; g.font = '800 ' + (tall ? 50 : 64) + 'px Unbounded, system-ui, sans-serif';
+    var y = wrap(g, d.n, 42, tall ? 130 : 120, W - 84, tall ? 62 : 76);
+    g.fillStyle = "#b6bbe2"; g.font = '400 ' + (tall ? 30 : 32) + 'px "Instrument Sans", system-ui, sans-serif';
+    y = wrap(g, d.t, 42, y + 60, W - 84, 42);
+    (d.f || []).forEach(function (step, i) {
+      var bw = tall ? W - 84 : 270, bh = tall ? 120 : 130;
+      var bx = tall ? 42 : 42 + i * 335, by = tall ? y + 90 + i * 180 : H - 220;
+      g.fillStyle = i === 1 ? d.c : "#23275a"; g.fillRect(bx, by, bw, bh);
+      g.fillStyle = i === 1 ? "#0a0b1f" : "#f2f3ff"; g.font = '600 30px "Instrument Sans", system-ui, sans-serif'; g.textAlign = "center";
+      var words = step.split(" "), two = g.measureText(step).width > bw - 30 && words.length > 1;
+      if (two) { var m = Math.ceil(words.length / 2); g.fillText(words.slice(0, m).join(" "), bx + bw / 2, by + bh / 2 - 8); g.fillText(words.slice(m).join(" "), bx + bw / 2, by + bh / 2 + 30); }
+      else g.fillText(step, bx + bw / 2, by + bh / 2 + 10);
+      g.textAlign = "left";
+      if (i < 2) { g.fillStyle = d.c; if (tall) g.fillRect(W / 2 - 3, by + bh + 12, 6, 36); else g.fillRect(bx + bw + 14, by + bh / 2 - 3, 36, 6); }
+    });
+    var t = new T.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+  }
+
+  function mat(c, glow) { return new T.MeshStandardMaterial({ color: c, roughness: 0.38, metalness: 0.55, emissive: glow ? c : 0x000000, emissiveIntensity: glow || 0 }); }
+  function box(w, h, d, m, x, y, z) { var b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x || 0, y || 0, z || 0); return b; }
+  function slabShape(w, h, r, depth, m) {   // rounded device body
+    var s = new T.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r);
+    s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    var g = new T.ExtrudeGeometry(s, { depth: depth, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2 });
+    g.translate(0, 0, -depth / 2); return new T.Mesh(g, m);
+  }
+  function screen(w, h) { return new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: 0x14173a, toneMapped: false })); }
+
+  var dark = mat(0x262a52), stations = [];
+  data.forEach(function (d, i) {
+    var st = new T.Group(), dev = new T.Group(), accent = mat(d.c, 0.45), bits = [];
+    st.position.copy(spot(i)); st.add(dev);
+    var scr, W, H;
+    if (d.s === "phone") {
+      W = 2.15; H = 4.4; dev.add(slabShape(W + 0.2, H + 0.2, 0.34, 0.2, dark));
+      scr = screen(W, H); scr.position.z = 0.145; dev.add(scr, box(0.5, 0.12, 0.04, dark, 0, H / 2 - 0.14, 0.16), box(0.07, 0.8, 0.12, accent, W / 2 + 0.15, 0.8, 0));
+    } else if (d.s === "monitor") {
+      W = 5.2; H = 3.15; dev.add(slabShape(W + 0.24, H + 0.24, 0.16, 0.16, dark));
+      scr = screen(W, H); scr.position.z = 0.125; dev.add(scr, box(0.4, 0.9, 0.2, dark, 0, -H / 2 - 0.5, -0.1), box(1.9, 0.12, 1, accent, 0, -H / 2 - 0.98, 0));
+    } else if (d.s === "server") {
+      W = 4.4; H = 2.75; scr = screen(W, H); scr.position.set(0, 0.7, 0.9);
+      dev.add(slabShape(W + 0.16, H + 0.16, 0.14, 0.1, dark)); dev.children[0].position.set(0, 0.7, 0.8); dev.add(scr);
+      for (var u = 0; u < 3; u++) {
+        dev.add(box(3.6, 0.42, 1.8, dark, 0, -1.25 - u * 0.52, -0.2));
+        for (var l = 0; l < 5; l++) { var led = box(0.11, 0.11, 0.05, accent, -1.5 + l * 0.24, -1.25 - u * 0.52, 0.72); dev.add(led); bits.push(led); }
+      }
+    } else {
+      W = 3; H = 1.9; dev.add(box(4.4, 4.4, 0.24, dark), box(3.4, 3.4, 0.2, mat(0x11132c), 0, 0, 0.2));
+      scr = screen(W, H); scr.position.z = 0.32; dev.add(scr);
+      for (var p = 0; p < 11; p++) { var o = -1.9 + p * 0.38; dev.add(box(0.12, 0.45, 0.1, accent, o, 2.4, 0), box(0.12, 0.45, 0.1, accent, o, -2.4, 0), box(0.45, 0.12, 0.1, accent, 2.4, o, 0), box(0.45, 0.12, 0.1, accent, -2.4, o, 0)); }
+    }
+    var ring = new T.Mesh(new T.TorusGeometry(3.5, 0.035, 8, 90), accent); ring.rotation.x = Math.PI / 2; ring.position.y = -3.2; st.add(ring);
+    var orbit = new T.Group(); st.add(orbit);
+    var geos = [new T.IcosahedronGeometry(0.24, 0), new T.OctahedronGeometry(0.26), new T.BoxGeometry(0.32, 0.32, 0.32), new T.TorusGeometry(0.2, 0.07, 8, 20)];
+    for (var q = 0; q < 7; q++) {
+      var m = new T.Mesh(geos[(q + i) % 4], q % 2 ? accent : mat(d.c)), a = q / 7 * Math.PI * 2;
+      m.position.set(Math.cos(a) * (3.3 + (q % 3) * 0.4), Math.sin(a) * (2.5 + (q % 3) * 0.3), -1.3 - (q % 3) * 0.7); orbit.add(m);
+    }
+    scene.add(st);
+    stations.push({ g: st, dev: dev, orbit: orbit, scr: scr, d: d, bits: bits, tall: d.s === "phone", w: d.s === "phone" ? 2.7 : d.s === "chip" ? 5 : 5.6, h: d.s === "phone" ? 4.8 : d.s === "server" ? 5 : d.s === "chip" ? 5 : 4.4, ready: false });
+  });
+
+  // screens are made only for the projects near the camera, to keep phones fast
+  var loader = new T.TextureLoader();
+  function dress(s) {
+    if (s.ready) return; s.ready = true;
+    function put(t) { s.scr.material.map = t; s.scr.material.color.set(0xffffff); s.scr.material.needsUpdate = true; }
+    if (!s.d.i) { put(poster(s.d, s.tall)); return; }
+    loader.load(s.d.i, function (t) {
+      // fit the whole screenshot on the screen without stretching it
+      var ia = t.image.width / t.image.height, p = s.scr.geometry.parameters, sa = p.width / p.height;
+      var c = document.createElement("canvas"); c.width = sa > 1 ? 1024 : 540; c.height = Math.round(c.width / sa);
+      var g = c.getContext("2d"); g.fillStyle = "#0b0c10"; g.fillRect(0, 0, c.width, c.height);
+      var dw = ia > sa ? c.width : c.height * ia, dh = ia > sa ? c.width / ia : c.height;
+      g.drawImage(t.image, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+      put(new T.CanvasTexture(c));
+    }, undefined, function () { put(poster(s.d, s.tall)); });
+  }
+
+  var sections = [].slice.call(document.querySelectorAll("main > section"));
+  var header = document.getElementById("top"), bar = document.getElementById("bar");
+  var target = -0.0, cur = 0, drag = 0, spin = 0, mx = 0, my = 0, W = 1, Hh = 1;
+  // where we are, as a number: -1 is the opening screen, 0 the first project, and so on
+  function read() {
+    var anchors = [header].concat(sections), y = scrollY, k = 0;
+    while (k < anchors.length - 1 && anchors[k + 1].offsetTop <= y) k++;
+    var next = anchors[k + 1], f = next ? (y - anchors[k].offsetTop) / (next.offsetTop - anchors[k].offsetTop) : 0;
+    target = Math.max(0, Math.min(data.length - 1, k - 1 + Math.max(0, Math.min(1, f))));
+    atTop = y < header.offsetHeight * 0.5;
+    var d = data[Math.round(target)]; bar.style.background = d.c; bar.style.transform = "scaleX(" + y / Math.max(1, document.documentElement.scrollHeight - innerHeight) + ")";
+  }
+  var atTop = true, intro = 1;
+  function size() { W = host.clientWidth; Hh = host.clientHeight; renderer.setSize(W, Hh, false); cam.aspect = W / Hh; read(); }
+  addEventListener("scroll", read, { passive: true });
+  addEventListener("resize", size);
+  addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } });
+  // drag the empty part of the screen to turn the device
+  var px = null;
+  addEventListener("pointerdown", function (e) { if (!e.target.closest(".sheet,.intro,.top,#menu,footer>div,a,button")) px = e.clientX; });
+  addEventListener("pointermove", function (e) { if (px !== null) { drag += (e.clientX - px) * 0.008; px = e.clientX; } });
+  function up() { px = null; }
+  addEventListener("pointerup", up); addEventListener("pointercancel", up);
+
+  var clock = new T.Clock(), look = new T.Vector3();
+  function frame() {
+    requestAnimationFrame(frame);
+    var t = still ? 0 : clock.getElapsedTime();
+    cur += (target - cur) * (still ? 1 : 0.085);
+    intro += ((atTop ? 1 : 0) - intro) * (still ? 1 : 0.06);
+    if (px === null) drag *= 0.94;
+    var a = Math.floor(cur), b = Math.min(data.length - 1, a + 1), f = cur - a, ease = f * f * (3 - 2 * f);
+    var at = spot(a).lerp(spot(b), ease), near = stations[Math.round(cur)];
+    var narrow = W <= 860;
+    // the part of the screen left free of text: right of the panel on desktop, above the sheet on a phone
+    var sheet = sections[Math.round(cur)].querySelector(".sheet");
+    var covered = narrow ? Math.min(0.8, sheet.offsetHeight / Hh) : 0, panel = narrow ? 0 : Math.min(0.46, (sheet.offsetWidth + W * 0.04) / W);
+    var top = narrow ? 62 / Hh : 0.06;
+    var freeW = narrow ? 0.9 : 1 - panel - 0.06, freeH = narrow ? Math.max(0.24, 1 - covered - top - 0.02) : 0.82;
+    var cx = narrow ? 0.5 : panel + (1 - panel) / 2, cy = narrow ? top + freeH / 2 : 0.5;
+    if (intro > 0.01) {          // opening screen: device up and to the side of the headline
+      cx += ((narrow ? 0.5 : 0.73) - cx) * intro; cy += ((narrow ? 0.28 : 0.46) - cy) * intro;
+      freeW += ((narrow ? 0.88 : 0.46) - freeW) * intro; freeH += ((narrow ? 0.36 : 0.7) - freeH) * intro;
+    }
+    var tan = Math.tan(cam.fov * Math.PI / 360);
+    var dist = Math.max(near.h / (2 * tan * freeH), near.w / (2 * tan * cam.aspect * freeW));
+    dist += Math.sin(f * Math.PI) * 5;   // pull back while flying between two projects
+    cam.position.set(at.x + mx * 1.6 + Math.sin(f * Math.PI) * 2.5, at.y + 0.7 - my * 1.2, at.z + dist);
+    look.set(at.x, at.y - 0.15, at.z); cam.lookAt(look);
+    cam.setViewOffset(W, Hh, (0.5 - cx) * W, (0.5 - cy) * Hh, W, Hh);
+    glowLight.position.set(at.x + 3, at.y + 1, at.z + 3); glowLight.color.set(near.d.c);
+    stations.forEach(function (s, i) {
+      var away = Math.abs(i - cur);
+      s.g.visible = i - cur > -0.7 && i - cur < 3.2;
+      if (away < 2.5) dress(s);
+      if (!s.g.visible) return;
+      var focus = Math.max(0, 1 - away);
+      s.dev.rotation.y = Math.sin(t * 0.5 + i) * 0.22 - (narrow ? 0.12 : 0.28) + drag * focus + (1 - focus) * 0.5;
+      s.dev.rotation.x = Math.sin(t * 0.37 + i) * 0.04;
+      s.dev.position.y = Math.sin(t * 0.8 + i) * 0.12;
+      s.orbit.rotation.z = t * 0.12 + i + cur * 1.3;
+      s.orbit.children.forEach(function (m, k) { m.rotation.x = t * 0.6 + k; m.rotation.y = t * 0.4 + k; });
+      s.bits.forEach(function (b, k) { b.visible = still || Math.sin(t * 3 + k * 1.7 + i) > -0.6; });
+    });
+    renderer.render(scene, cam);
+  }
+  (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 40px Unbounded'), document.fonts.load('600 30px "Instrument Sans"')]) : Promise.resolve())
+    .then(go, go);
+  var started = false;
+  function go() { if (started) return; started = true; size(); cur = target; frame(); }
+  setTimeout(go, 1500);
+})();
+</script>
+</body>
+</html>
