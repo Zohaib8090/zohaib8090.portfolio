@@ -23,8 +23,10 @@ for i, (repo, name, kind, shape, shot, tag, problem, who, how, stack, status, li
 
 menu = "".join(f'<div style="--c:{KINDS[k][1]}"><h3>{e(KINDS[k][0])}</h3>{v}</div>' for k, v in index.items())
 forks = "".join(f'<li><a href="{GH}{r}">{e(n)}</a> <span>from {e(u)}</span></li>' for r, n, u in FORKS)
-ld = {"@context": "https://schema.org", "@type": "Person", "name": "Zohaib Baig", "alternateName": "Zohaib8090",
-      "sameAs": ["https://github.com/Zohaib8090"], "url": "https://zohaib8090.duckdns.org/"}
+ld = {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "name": "Zohaib Baig", "alternateName": "Zohaib8090", "url": "https://zohaib8090.duckdns.org/"},
+    {"@type": "Person", "name": "Zohaib Baig", "alternateName": "Zohaib8090",
+     "sameAs": ["https://github.com/Zohaib8090"], "url": "https://zohaib8090.duckdns.org/"}]}
 page = (HERE / "template.html").read_text(encoding="utf-8")
 for k, v in {"LD": json.dumps(ld), "MENU": menu, "SHEETS": "\n".join(sheets), "FORKS": forks, "SCENE": json.dumps(scene), "COUNT": str(len(P))}.items():
     page = page.replace("{{" + k + "}}", v)
