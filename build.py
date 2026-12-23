@@ -23,10 +23,17 @@ for i, (repo, name, kind, shape, shot, tag, problem, who, how, stack, status, li
 
 menu = "".join(f'<div style="--c:{KINDS[k][1]}"><h3>{e(KINDS[k][0])}</h3>{v}</div>' for k, v in index.items())
 forks = "".join(f'<li><a href="{GH}{r}">{e(n)}</a> <span>from {e(u)}</span></li>' for r, n, u in FORKS)
+SITE = "https://zohaib8090.duckdns.org/"
 ld = {"@context": "https://schema.org", "@graph": [
-    {"@type": "WebSite", "name": "Zohaib Baig", "alternateName": "Zohaib8090", "url": "https://zohaib8090.duckdns.org/"},
-    {"@type": "Person", "name": "Zohaib Baig", "alternateName": "Zohaib8090",
-     "sameAs": ["https://github.com/Zohaib8090"], "url": "https://zohaib8090.duckdns.org/"}]}
+    {"@type": "WebSite", "@id": SITE + "#website", "name": "Zohaib Baig", "alternateName": ["Zohaib Dev", "Zohaib8090"],
+     "url": SITE, "inLanguage": "en", "publisher": {"@id": SITE + "#person"}},
+    {"@type": "ProfilePage", "@id": SITE + "#page", "url": SITE, "name": "Zohaib Baig (Zohaib Dev): projects and case studies",
+     "isPartOf": {"@id": SITE + "#website"}, "mainEntity": {"@id": SITE + "#person"}},
+    {"@type": "Person", "@id": SITE + "#person", "name": "Zohaib Baig", "alternateName": ["Zohaib Dev", "Zohaib8090"], "url": SITE,
+     "jobTitle": "Software developer", "address": {"@type": "PostalAddress", "addressCountry": "PK"},
+     "description": "Solo developer of Zohara OS, KodrixIDE, Android apps and AI connectors.",
+     "knowsAbout": ["Linux distributions", "Rust", "Android development", "Kotlin", "Model Context Protocol"],
+     "sameAs": ["https://github.com/Zohaib8090", "https://www.linkedin.com/in/zohaib-baig-38618a2b5", "https://www.instagram.com/zo._.baig/"]}]}
 page = (HERE / "template.html").read_text(encoding="utf-8")
 for k, v in {"LD": json.dumps(ld), "MENU": menu, "SHEETS": "\n".join(sheets), "FORKS": forks, "SCENE": json.dumps(scene), "COUNT": str(len(P))}.items():
     page = page.replace("{{" + k + "}}", v)

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zohaib Baig: projects and case studies</title>
-<meta name="description" content="Case studies by Zohaib Baig (Zohaib8090): Zohara OS, a Rust kernel, Android apps, desktop apps, web apps and AI connectors.">
+<title>Zohaib Baig (Zohaib Dev): projects and case studies</title>
+<meta name="description" content="Portfolio of Zohaib Baig, known online as Zohaib Dev and Zohaib8090, a solo developer in Pakistan: Zohara OS, KodrixIDE, Android apps, Rust tools and AI connectors.">
 <meta name="google-site-verification" content="-Ycsx4dnH3CqMkEI7J5ptf_CzNTVRupAEn_hhLDPNCs">
 <link rel="canonical" href="https://zohaib8090.duckdns.org/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zohaib Baig">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Zohaib Baig: projects and case studies">
+<meta property="og:title" content="Zohaib Baig (Zohaib Dev): projects and case studies">
 <meta property="og:description" content="Problems I found, and what I built for them.">
 <meta property="og:url" content="https://zohaib8090.duckdns.org/">
 <meta property="og:image" content="https://zohaib8090.duckdns.org/og-image.png">
@@ -24,11 +24,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zohaib Baig: projects and case studies, with the Zohara OS desktop">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zohaib Baig: projects and case studies">
+<meta name="twitter:title" content="Zohaib Baig (Zohaib Dev): projects and case studies">
 <meta name="twitter:description" content="Problems I found, and what I built for them.">
 <meta name="twitter:image" content="https://zohaib8090.duckdns.org/og-image.png">
 <meta name="twitter:image:alt" content="Zohaib Baig: projects and case studies">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Zohaib Baig", "alternateName": "Zohaib8090", "url": "https://zohaib8090.duckdns.org/"}, {"@type": "Person", "name": "Zohaib Baig", "alternateName": "Zohaib8090", "sameAs": ["https://github.com/Zohaib8090"], "url": "https://zohaib8090.duckdns.org/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://zohaib8090.duckdns.org/#website", "name": "Zohaib Baig", "alternateName": ["Zohaib Dev", "Zohaib8090"], "url": "https://zohaib8090.duckdns.org/", "inLanguage": "en", "publisher": {"@id": "https://zohaib8090.duckdns.org/#person"}}, {"@type": "ProfilePage", "@id": "https://zohaib8090.duckdns.org/#page", "url": "https://zohaib8090.duckdns.org/", "name": "Zohaib Baig (Zohaib Dev): projects and case studies", "isPartOf": {"@id": "https://zohaib8090.duckdns.org/#website"}, "mainEntity": {"@id": "https://zohaib8090.duckdns.org/#person"}}, {"@type": "Person", "@id": "https://zohaib8090.duckdns.org/#person", "name": "Zohaib Baig", "alternateName": ["Zohaib Dev", "Zohaib8090"], "url": "https://zohaib8090.duckdns.org/", "jobTitle": "Software developer", "address": {"@type": "PostalAddress", "addressCountry": "PK"}, "description": "Solo developer of Zohara OS, KodrixIDE, Android apps and AI connectors.", "knowsAbout": ["Linux distributions", "Rust", "Android development", "Kotlin", "Model Context Protocol"], "sameAs": ["https://github.com/Zohaib8090", "https://www.linkedin.com/in/zohaib-baig-38618a2b5", "https://www.instagram.com/zo._.baig/"]}]}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
@@ -51,6 +51,7 @@ header{align-items:flex-end;padding:0 6vw 9vh}
 .intro{max-width:min(700px,46vw);display:grid;gap:16px;text-shadow:0 2px 20px var(--bg),0 0 6px var(--bg)}
 h1{font-size:clamp(2rem,4.6vw,4.4rem);font-weight:800}
 .intro .btn{text-shadow:none}
+h1 .me{display:block;margin-bottom:.7em;font-size:max(.3em,1rem);line-height:1.2;color:#4fe3d8}
 .intro p{color:var(--soft);font-size:1.1rem;max-width:40ch}
 .intro .row{display:flex;gap:10px;flex-wrap:wrap}
 .btn,.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -113,9 +114,10 @@ body.flat #world{display:none}
 <div id="menu" hidden><button id="close" type="button">Close</button><div class="grid"><div style="--c:#4fe3d8"><h3>Zohara OS</h3><a href="#p-zohara-os">Zohara OS</a><a href="#p-zohara-settings">Zohara Settings</a><a href="#p-zohara-store">Zohara Store</a><a href="#p-zohara-desktop">Zohara Desktop</a><a href="#p-zohara-packages">Zohara Packages</a><a href="#p-update-approvals">Update Approvals</a><a href="#p-a-rust-kernel">A Rust Kernel</a></div><div style="--c:#ffc15c"><h3>Desktop</h3><a href="#p-zohara-agent">Zohara Agent</a><a href="#p-zohara-terminal">Zohara Terminal</a><a href="#p-zohara-link">Zohara Link</a><a href="#p-zohara-apps">Zohara Apps</a><a href="#p-rusty-launcher">Rusty-Launcher</a><a href="#p-claude-desktop-for-arch">Claude Desktop for Arch</a><a href="#p-agya">agya</a><a href="#p-cone-player">Cone Player</a><a href="#p-android-emulator-kit">Android Emulator Kit</a></div><div style="--c:#ff7a6b"><h3>Phone apps</h3><a href="#p-kodrixide">KodrixIDE</a><a href="#p-kodrix-ai-agent">Kodrix AI Agent</a><a href="#p-kodrix-marketplace">Kodrix Marketplace</a><a href="#p-lock-clock">Lock Clock</a><a href="#p-screen-blur">Screen Blur</a><a href="#p-tasknest">TaskNest</a><a href="#p-network-firewall">Network Firewall</a><a href="#p-namaz-times">Namaz Times</a><a href="#p-streamvibely">StreamVibely</a></div><div style="--c:#b09bff"><h3>Web</h3><a href="#p-release-dashboard">Release Dashboard</a><a href="#p-zohara-website">Zohara Website</a><a href="#p-kodrix-website">Kodrix Website</a><a href="#p-retro-emu">retro-EMU</a><a href="#p-unit-converter">Unit Converter</a><a href="#p-keep-alive">Keep Alive</a><a href="#p-releases-tracker">Releases Tracker</a><a href="#p-spoton">Spoton</a><a href="#p-streamverse">StreamVerse</a></div><div style="--c:#8be36a"><h3>AI connectors</h3><a href="#p-github-mcp">GitHub-MCP</a><a href="#p-spotify-mcp">Spotify MCP</a></div></div></div>
 <main>
 <header id="top"><div class="intro">
-  <h1>Problems I found, and what I built for them.</h1>
+  <h1><span class="me">Zohaib Baig</span> Problems I found, and what I built for them.</h1>
+  <p>Known online as Zohaib Dev and Zohaib8090. I build Zohara OS, Android apps and developer tools on my own, from Pakistan.</p>
   <p>36 projects, from an operating system to phone apps. Scroll to fly between them.</p>
-  <div class="row"><a class="btn" href="#p-zohara-os">Start with Zohara OS</a><a class="btn ghost" href="https://github.com/Zohaib8090">GitHub</a></div>
+  <div class="row"><a class="btn" href="#p-zohara-os">Start with Zohara OS</a><a class="btn ghost" rel="me" href="https://github.com/Zohaib8090">GitHub</a></div>
 </div></header>
 <section class="project" id="p-zohara-os" style="--c:#4fe3d8">
 <div class="sheet"><div class="head"><p class="kind">Zohara OS</p><h2>Zohara OS</h2><p class="tag">A Linux that feels like home to Windows users</p></div>
