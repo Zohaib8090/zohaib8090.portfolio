@@ -67,7 +67,7 @@ P = [
 ("rusty-mc-laucher","Rusty-Launcher","desk","monitor",None,"A Minecraft launcher with a Rust engine behind it",
  "Java Edition needs a Java runtime all the time you play, and launchers built on a webview add weight of their own.",
  "Minecraft players on Linux first, with Windows and Android planned.",
- ["One Slint interface with layouts for desktop, tablet and phone","Offline accounts work; Microsoft sign-in waits for Mojang's approval","A one-time step converts your own game files, so no Java while playing","Engine crates adopted from the MIT-licensed Horizon and Starling, with credit"],
+ ["One Slint interface with layouts for desktop, tablet and phone","Offline accounts work; Microsoft sign-in waits for Mojang's approval","A one-time step converts your own game files, so playing will not need Java","Engine crates adopted from the MIT-licensed Horizon and Starling, with credit"],
  "Rust, Slint","Early development: the launcher opens, the game does not start yet",None,["Your game files","Prepare once","Rust engine"]),
 ("claude-desktop-arch","Claude Desktop for Arch","desk","monitor",None,"An unofficial Arch package for Claude Desktop",
  "Anthropic ships Claude Desktop for Linux as a .deb, which Arch-based systems cannot install directly.",
