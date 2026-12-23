@@ -19,3 +19,9 @@ New > Static Site > this repository. Build command: empty. Publish directory: `s
 Then Settings > Custom Domains > add `zohaib8090.duckdns.org`, and set that name's IP on duckdns.org to `216.24.57.1`.
 
 Three.js and the fonts load from public CDNs. Screenshots come from the projects' own repositories.
+
+## License
+
+Copyright (c) 2026 Zohaib Baig. Released under the [MIT No-AI License](LICENSE): the MIT terms plus one restriction.
+You may use, copy, change and share this project, but you may not train AI models on it or feed its code to AI tools.
+Because of that restriction it is not the standard MIT License and not open source by the usual definition.
