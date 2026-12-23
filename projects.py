@@ -120,10 +120,6 @@ P = [
  "Building the same app three times is slow and the versions drift apart.","Music listeners on several devices.",
  ["Shared Kotlin code with Compose Multiplatform","Material 3 Expressive design"],
  "Kotlin","Phase 0: only desktop has been run",None,["One codebase","Compose","Three targets"]),
-("redesigned-vlc","Cone Player","desk","monitor","cone","A designer's VLC redesign, made real",
- "VLC plays almost anything, but its interface and preferences are hard to navigate.","VLC users who want a modern interface.",
- ["A real VLC 4 fork, not a skin","Design by Juxtopposed, built and compared screen by screen","Also fixes some bugs in VLC 4"],
- "C, C++, Qt","Fork of vlc-redesign-juxtopposed",None,None),
 ("GitHub-MCP","GitHub-MCP","ai","server",None,"Let an AI assistant work on GitHub safely",
  "Connecting an AI to GitHub often means pasting a personal access token that can leak.","People who use AI assistants with their own repositories.",
  ["OAuth sign-in, no pasted token","Encrypted stateless tokens, no database","Locked to an allowed list of users"],
@@ -161,6 +157,6 @@ P = [
  ["Search, accounts and a watchlist","Open to forks and suggestions"],"TypeScript, Next.js","Experimental","https://web-platform-xi-inky.vercel.app/",["Browse","Choose","Watch"]),
 ]
 
-FORKS = [("moonlight-android-adv","Moonlight for Android","moonlight-stream/moonlight-android"),("new-pipe-advanced-","NewPipe","TeamNewPipe/NewPipe"),
+FORKS = [("redesigned-vlc","Cone Player","StickyGonzales/vlc-redesign-juxtopposed"),("moonlight-android-adv","Moonlight for Android","moonlight-stream/moonlight-android"),("new-pipe-advanced-","NewPipe","TeamNewPipe/NewPipe"),
          ("OuterTune-zohaib","OuterTune","OuterTune/OuterTune"),("hermes-agent","Hermes Agent","NousResearch/hermes-agent"),("next.js","Next.js","vercel/next.js"),
          ("filmfinder.io","FilmFinder","areebahmed17082008-dot/filmfinder.io")]

@@ -6,11 +6,11 @@ It is a **static site**: no server code and no database. Everything that gets pu
 
 ## Change something
 
-Project texts are in `projects.py`, the design is in `template.html`. Then:
+Project texts are in `projects.py`, the design is in `template.html` (the 3D page) and `project.html` with `project.css` (one page per project). Then:
 
     python3 build.py
 
-This rewrites `site/index.html`. Commit and push; the host publishes it.
+This rewrites `site/index.html`, `site/projects/` and `site/sitemap.xml`. Commit and push; the host publishes it.
 
 ## Hosting on Render
 
