@@ -11,7 +11,7 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     env:
-      HOST: zohaib8090.duckdns.org
+      HOST: zohaibbaig.com
       KEY: b067866fedada64dad387a26a5d2ab41
     steps:
       - name: Wait for the site to redeploy

@@ -23,7 +23,7 @@ for i, (repo, name, kind, shape, shot, tag, problem, who, how, stack, status, li
 
 menu = "".join(f'<div style="--c:{KINDS[k][1]}"><h3>{e(KINDS[k][0])}</h3>{v}</div>' for k, v in index.items())
 forks = "".join(f'<li><a href="{GH}{r}">{e(n)}</a> <span>from {e(u)}</span></li>' for r, n, u in FORKS)
-SITE = "https://zohaib8090.duckdns.org/"
+SITE = "https://zohaibbaig.com/"
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": SITE + "#website", "name": "Zohaib Baig", "alternateName": ["Zohaib Dev", "Zohaib8090"],
      "url": SITE, "inLanguage": "en", "publisher": {"@id": SITE + "#person"}},
